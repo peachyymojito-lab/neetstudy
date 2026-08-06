@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For everything worth it — NEET 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --cream:#FFF9F4;
+    --paper:#FFFCFA;
+    --blush:#F7E3E8;
+    --blush-2:#F1D3DC;
+    --rose:#C97B92;
+    --rosewood:#8C4A5B;
+    --ink:#3A2E32;
+    --ink-soft:#6E5A60;
+    --gold:#BE9A3F;
+    --gold-soft:#EFE0BB;
+    --sage:#9CAF88;
+    --line:#EEDBDF;
+    --lav:#C9B6E4;
+    --lav-soft:#EFE7F8;
+    --periwinkle:#AEB9E8;
+    --teal:#5E9E93;
+    --teal-soft:#DCEEEB;
+    --aura: conic-gradient(from 180deg, #F1C9D8, #E4C7EE, #C9D3F3, #F5DCB0, #F1C9D8);
+    --shadow: 0 10px 30px -14px rgba(140,74,91,0.28);
+    --radius: 20px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(1200px 500px at 100% -10%, #FBEAEF 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #F0EAF8 0%, transparent 55%),
+      radial-gradient(1.6px 1.6px at 8% 12%, rgba(140,74,91,.4) 100%, transparent),
+      radial-gradient(1.6px 1.6px at 34% 28%, rgba(140,74,91,.3) 100%, transparent),
+      radial-gradient(1.2px 1.2px at 62% 8%, rgba(140,74,91,.32) 100%, transparent),
+      radial-gradient(1.6px 1.6px at 82% 38%, rgba(140,74,91,.28) 100%, transparent),
+      radial-gradient(1.2px 1.2px at 15% 55%, rgba(140,74,91,.3) 100%, transparent),
+      radial-gradient(1.6px 1.6px at 92% 70%, rgba(140,74,91,.24) 100%, transparent),
+      radial-gradient(1.2px 1.2px at 48% 82%, rgba(140,74,91,.28) 100%, transparent);
+    background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat;
+    background-size: auto, auto, 480px 480px, 480px 480px, 480px 480px, 480px 480px, 480px 480px, 480px 480px, 480px 480px;
+    color:var(--ink);
+    font-family:'Quicksand',sans-serif;
+    min-height:100vh;
+  }
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  .app{display:flex;min-height:100vh;}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{
+    width:236px;flex-shrink:0;background:var(--paper);
+    border-right:1px solid var(--line);
+    padding:26px 16px;display:flex;flex-direction:column;gap:5px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .brand{padding:0 8px 20px 8px;}
+  .brand .mark{font-size:32px;line-height:1;}
+  .brand h1{font-size:16px;margin:8px 0 0;font-style:italic;color:var(--rosewood);font-weight:600;line-height:1.3;}
+  .brand p{margin:5px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .navbtn{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 13px;border-radius:14px;cursor:pointer;
+    font-size:14px;font-weight:600;color:var(--ink-soft);
+    border:1px solid transparent;transition:.15s;
+    user-select:none;
+  }
+  .navbtn:hover{background:var(--blush);color:var(--rosewood);}
+  .navbtn.active{background:var(--blush);color:var(--rosewood);border-color:var(--blush-2);box-shadow:var(--shadow);}
+  .navbtn .ic{font-size:16px;}
+  .side-foot{margin-top:auto;padding:14px 10px 4px;font-size:11px;color:var(--ink-soft);border-top:1px dashed var(--line);}
+
+  /* ---------- Main ---------- */
+  main{flex:1;padding:34px 40px 60px;max-width:1220px;}
+  .tab{display:none;animation:fade .25s ease;}
+  .tab.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+  .page-head h2{font-size:30px;margin:0;font-style:italic;color:var(--rosewood);font-weight:600;}
+  .page-head .sub{font-size:13px;color:var(--ink-soft);margin-top:2px;}
+
+  .ribbon{display:flex;align-items:center;gap:10px;margin:6px 0 24px;color:var(--rose);}
+  .ribbon::before,.ribbon::after{content:"⋆";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent);text-align:center;line-height:0;color:var(--lav);font-size:14px;}
+  .ribbon span{font-size:13px;font-style:italic;font-family:'Cormorant Garamond',serif;letter-spacing:.02em;}
+  .ribbon span::before{content:"✦ ";color:var(--gold);}
+  .ribbon span::after{content:" ✦";color:var(--gold);}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);}
+  .grid{display:grid;gap:18px;}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  .grid.cols-5{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+  @media(max-width:900px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+
+  button{font-family:'Quicksand',sans-serif;cursor:pointer;}
+  .btn{background:var(--rosewood);color:#fff;border:none;border-radius:12px;padding:9px 16px;font-weight:700;font-size:13.5px;letter-spacing:.02em;transition:.15s;}
+  .btn:hover{background:#743c4a;}
+  .btn.ghost{background:transparent;color:var(--rosewood);border:1.5px solid var(--blush-2);}
+  .btn.ghost:hover{background:var(--blush);}
+  .btn.sm{padding:6px 11px;font-size:12px;border-radius:9px;}
+  .btn.round{width:32px;height:32px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:14px;}
+  input,select,textarea{font-family:'Quicksand',sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;background:#fff;color:var(--ink);outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--rose);}
+  label{font-size:12px;color:var(--ink-soft);font-weight:700;display:block;margin-bottom:4px;letter-spacing:.02em;}
+
+  .bow-toggle{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:.15s;}
+  .bow-toggle.on{background:var(--gold-soft);border-color:var(--gold);box-shadow:0 0 10px -1px rgba(190,154,63,.7);}
+  .bow-toggle.weak{border-color:var(--lav);}
+  .bow-toggle.weak.on{background:var(--lav-soft);border-color:var(--periwinkle);box-shadow:0 0 10px -1px rgba(174,185,232,.8);}
+  .icon-x{color:var(--ink-soft);cursor:pointer;font-size:12px;}
+  .icon-x:hover{color:var(--rosewood);}
+
+  /* dashboard */
+  .stat-card{display:flex;flex-direction:column;gap:4px;}
+  .stat-card .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:700;}
+  .stat-card .value{font-size:28px;font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rosewood);font-weight:600;}
+  .seal{width:90px;height:90px;border-radius:50%;position:relative;flex-shrink:0;background:var(--aura);display:flex;align-items:center;justify-content:center;animation:auraspin 10s linear infinite;box-shadow:0 0 0 4px var(--paper), 0 0 24px -4px rgba(201,182,228,.75);}
+  .seal::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--paper);}
+  .seal .seal-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;color:var(--rosewood);animation:auraspin-rev 10s linear infinite;}
+  .seal b{font-size:26px;line-height:1;}
+  .seal span{font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);}
+  @keyframes auraspin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  @keyframes auraspin-rev{from{transform:rotate(0deg);}to{transform:rotate(-360deg);}}
+  .quote-banner{background:linear-gradient(120deg,var(--blush),var(--lav-soft));border-radius:18px;padding:20px 46px;text-align:center;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--rosewood);border:1px solid var(--blush-2);position:relative;}
+  .quote-banner::before{content:"✦";position:absolute;top:8px;left:14px;color:var(--lav);font-size:13px;font-style:normal;}
+  .quote-banner .reload-quote{position:absolute;top:50%;right:12px;transform:translateY(-50%);background:#fff;border:1.5px solid var(--blush-2);}
+  .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .ring-wrap .pct{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:20px;fill:var(--rosewood);}
+  .ring-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+
+  /* chapters */
+  .subject-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .subject-tabs button{border:1.5px solid var(--blush-2);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;color:var(--ink-soft);}
+  .subject-tabs button.active{background:var(--rosewood);color:#fff;border-color:var(--rosewood);}
+  table{width:100%;border-collapse:collapse;}
+  th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);padding:8px 8px;border-bottom:2px solid var(--line);}
+  td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle;}
+  tr.chrow:last-of-type td{border-bottom:1px solid var(--line);}
+  .tag{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.03em;}
+  .tag.H{background:#FBE1E6;color:var(--rosewood);}
+  .tag.M{background:#F2EAD1;color:#8a6d16;}
+  .tag.L{background:#E6EFE1;color:#516b41;}
+  .progress-mini{height:6px;border-radius:4px;background:var(--blush);overflow:hidden;width:70px;display:inline-block;vertical-align:middle;}
+  .progress-mini i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));}
+  .expand-btn{cursor:pointer;color:var(--lav);margin-right:6px;font-size:11px;}
+  .drag-handle{cursor:grab;color:var(--ink-soft);font-size:13px;margin-right:6px;letter-spacing:-1px;}
+  .drag-handle:hover{color:var(--rosewood);}
+  tr.chrow{transition:background .1s;}
+  tr.chrow.dragging{opacity:.4;}
+  tr.chrow.drop-above td{box-shadow: inset 0 3px 0 0 var(--rosewood);}
+  tr.chrow.drop-below td{box-shadow: inset 0 -3px 0 0 var(--rosewood);}
+  .subrow td{background:var(--lav-soft);padding:12px 14px;}
+  .subtopic-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px;}
+  .subtopic-item input[type=checkbox]{accent-color:var(--rosewood);}
+  .subtopic-item.done span{text-decoration:line-through;color:var(--ink-soft);}
+  .add-inline{display:flex;gap:6px;margin-top:8px;}
+  .add-inline input{flex:1;font-size:12.5px;padding:6px 9px;}
+  .add-chapter-row{display:flex;gap:8px;margin-top:14px;}
+  .add-chapter-row input{flex:1;}
+
+  /* planner */
+  .planner-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;position:sticky;top:0;background:var(--cream);z-index:6;padding:6px 0;}
+  .week-box-wrap{max-height:640px;overflow-y:auto;overflow-x:auto;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);scrollbar-width:thin;scrollbar-color:var(--rosewood) var(--blush);}
+  .week-box-wrap::-webkit-scrollbar{height:10px;}
+  .week-box-wrap::-webkit-scrollbar-track{background:var(--blush);border-radius:8px;}
+  .week-box-wrap::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--rose),var(--rosewood));border-radius:8px;}
+  .week-box-wrap::-webkit-scrollbar-thumb:hover{background:var(--rosewood);}
+  .view-switch{display:flex;gap:6px;background:var(--blush);padding:4px;border-radius:12px;}
+  .view-switch button{border:none;background:transparent;padding:7px 14px;border-radius:9px;font-weight:700;font-size:13px;color:var(--ink-soft);}
+  .view-switch button.active{background:#fff;color:var(--rosewood);box-shadow:0 2px 6px rgba(0,0,0,.08);}
+  .planner-layout{display:grid;grid-template-columns:260px 1fr;gap:18px;}
+  .planner-layout > #plannerMain{min-width:0;}
+  @media(max-width:980px){.planner-layout{grid-template-columns:1fr;}}
+  .pool{max-height:680px;overflow-y:auto;}
+  .pool-section{border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:10px;}
+  .pool-section:last-child{border-bottom:none;}
+  .pool-section-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin-bottom:6px;}
+  .pool-section-head h4{margin:0;font-size:12px;text-transform:uppercase;color:var(--ink-soft);letter-spacing:.06em;}
+  .pool-section-head .car{font-size:11px;color:var(--lav);}
+  .pool-body{display:none;}
+  .pool-body.open{display:block;}
+  .chip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:10px;padding:7px 9px;font-size:12.5px;margin-bottom:6px;cursor:grab;}
+  .chip .chip-top{display:flex;justify-content:space-between;gap:6px;align-items:center;}
+  .chip .chip-top .exp{cursor:pointer;color:var(--ink-soft);font-size:10px;margin-right:4px;}
+  .chip small{color:var(--ink-soft);font-size:10.5px;}
+  .chip.chem{border-left-color:#B99A46;}
+  .chip.botany{border-left-color:#7C9C6B;}
+  .chip.zoology{border-left-color:#7C8FBE;}
+  .chip.practical{border-left-color:var(--teal);}
+  .chip.others{border-left-color:var(--lav);}
+  .chip.drop-above{box-shadow: inset 0 3px 0 0 var(--rosewood);}
+  .chip.drop-below{box-shadow: inset 0 -3px 0 0 var(--rosewood);}
+  .subchip{background:var(--lav-soft);border:1px solid var(--blush-2);border-radius:8px;padding:5px 8px;font-size:11.5px;margin:5px 0 0 14px;cursor:grab;display:flex;justify-content:space-between;gap:6px;}
+  .custom-add{display:flex;gap:6px;margin-bottom:14px;}
+  .custom-add input{flex:1;}
+  .week-grid{display:grid;grid-template-columns:repeat(7,minmax(max-content,1fr));gap:10px;}
+  .day-col{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:220px;}
+  .day-col.today{border-color:var(--rose);box-shadow:0 0 0 2px var(--blush-2) inset;}
+  .day-col h5{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--rosewood);}
+  .day-col .dnum{font-size:10.5px;color:var(--ink-soft);font-family:'Quicksand';font-style:normal;}
+  .drop-zone{min-height:40px;border-radius:8px;transition:.1s;}
+  .drop-zone.over{background:var(--blush);}
+  .task{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 8px;margin-bottom:6px;font-size:12px;display:flex;align-items:flex-start;gap:6px;cursor:grab;overflow-wrap:anywhere;min-width:0;}
+  .task.done{opacity:.5;text-decoration:line-through;}
+  .task .x{margin-left:auto;color:var(--ink-soft);font-size:11px;cursor:pointer;flex-shrink:0;}
+  .task input[type=checkbox]{margin-top:2px;flex-shrink:0;}
+  .task span:not(.x){min-width:0;overflow-wrap:anywhere;}
+  .day-view{max-width:560px;}
+  .day-nav{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .day-nav h3{margin:0;font-size:21px;font-style:italic;color:var(--rosewood);}
+  .day-nav .dmy{font-size:12px;color:var(--ink-soft);}
+  .month-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;}
+  .month-cal .dow{font-size:11px;text-align:center;color:var(--ink-soft);font-weight:700;text-transform:uppercase;}
+  .month-cell{background:var(--paper);border:1px solid var(--line);border-radius:10px;min-height:76px;padding:6px;font-size:12px;cursor:pointer;position:relative;transition:.1s;}
+  .month-cell:hover{border-color:var(--rose);}
+  .month-cell.over{background:var(--blush);}
+  .month-cell.other{opacity:.35;}
+  .month-cell .dnum{font-weight:700;color:var(--ink-soft);}
+  .month-cell .dots{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap;}
+  .dot{width:6px;height:6px;border-radius:50%;}
+  .dot.physics{background:var(--gold);}
+  .dot.chemistry{background:var(--rose);}
+  .dot.botany{background:var(--sage);}
+  .dot.zoology{background:var(--periwinkle);}
+  .dot.practical{background:var(--teal);}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--ink-soft);}
+  .legend span{display:inline-flex;align-items:center;gap:5px;}
+
+  /* log */
+  .log-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center;gap:10px;}
+  .log-row:last-child{border-bottom:none;}
+  .log-row .meta{color:var(--ink-soft);font-size:11.5px;white-space:nowrap;}
+  .hm-row{display:flex;gap:8px;}
+  .hm-row > div{flex:1;}
+
+  /* timer */
+  .timer-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px 0 6px;}
+  .timer-ring{position:relative;width:230px;height:230px;}
+  .timer-ring svg{transform:rotate(-90deg);}
+  .timer-ring .bg{stroke:var(--blush);}
+  .timer-ring .fg{stroke:url(#auraGradient);stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(201,182,228,.7));}
+  .timer-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .timer-center .t{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:600;color:var(--rosewood);}
+  .timer-center .m{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+  .timer-controls{display:flex;gap:10px;}
+  .timer-modes{display:flex;gap:8px;}
+  .timer-modes button{border:1.5px solid var(--blush-2);background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+  .timer-modes button.active{background:var(--rosewood);color:#fff;border-color:var(--rosewood);}
+  .timer-settings{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .timer-settings div{display:flex;flex-direction:column;gap:4px;align-items:center;}
+  .timer-settings input{width:64px;text-align:center;}
+  .session-row{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink-soft);}
+  .session-dots{display:flex;gap:8px;}
+  .session-dot{width:11px;height:11px;border-radius:50%;background:var(--blush);border:1.5px solid var(--blush-2);transition:.2s;}
+  .session-dot.filled{background:var(--gold);border-color:var(--gold);box-shadow:0 0 6px -1px rgba(190,154,63,.7);}
+
+  /* notepad */
+  .note-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;}
+  .note-card .nhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .note-card input.ntitle{border:none;padding:2px 0;font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--rosewood);font-weight:600;width:80%;}
+  .note-card input.ntitle:focus{border:none;outline:none;}
+  .note-toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:8px;padding:6px;background:var(--blush);border-radius:10px;}
+  .ntb{border:1px solid var(--blush-2);background:#fff;border-radius:7px;padding:4px 8px;font-size:12px;cursor:pointer;min-width:26px;color:var(--ink);transition:.12s;}
+  .ntb:hover{background:var(--lav-soft);}
+  .ntb.active{background:var(--rosewood);color:#fff;border-color:var(--rosewood);}
+  .ntb-sep{width:1px;height:20px;background:var(--blush-2);margin:0 3px;}
+  select.ntb-fontfamily{border:1px solid var(--blush-2);border-radius:7px;font-size:11.5px;padding:4px 5px;background:#fff;max-width:120px;}
+  input.ntb-fontsize{border:1px solid var(--blush-2);border-radius:7px;font-size:11.5px;padding:4px 2px;background:#fff;width:48px;text-align:center;}
+  .ntb-colorgroup{position:relative;display:inline-flex;align-items:center;gap:2px;}
+  .ntb-textcolor-btn,.ntb-highlight-btn{border:1px solid var(--blush-2);border-radius:6px;width:24px;height:24px;font-size:11px;font-weight:700;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);cursor:pointer;transition:.12s;}
+  .ntb-highlight-btn.active{filter:brightness(.72);box-shadow:0 0 0 2px var(--rosewood);}
+  .ntb-caret{border:1px solid var(--blush-2);background:#fff;border-radius:6px;width:16px;height:24px;font-size:9px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft);cursor:pointer;}
+  .ntb-caret:hover{background:var(--lav-soft);}
+  .color-popover{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:#fff;border:1px solid var(--blush-2);border-radius:10px;padding:9px;box-shadow:var(--shadow);flex-direction:column;gap:8px;min-width:130px;}
+  .color-popover.open{display:flex;}
+  .color-popover .ntb-colorpicker{width:100%;height:26px;padding:0;border:1px solid var(--blush-2);border-radius:6px;cursor:pointer;background:none;}
+  .color-mem{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;}
+  .mem-swatch{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;display:inline-block;transition:.1s;}
+  .mem-swatch:hover{transform:scale(1.18);}
+
+  .empty{color:var(--ink-soft);font-size:13px;font-style:italic;padding:10px 0;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--blush-2);border-radius:8px;}
+
+  /* readiness gauge */
+  .readiness-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .gauge-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);font-weight:700;margin-top:4px;text-align:center;}
+  .factor-list{display:flex;flex-direction:column;gap:6px;flex:1;min-width:220px;}
+  .factor-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;gap:10px;}
+  .factor-row .fbar{flex:1;height:6px;border-radius:4px;background:var(--blush);overflow:hidden;margin:0 8px;}
+  .factor-row .fbar i{display:block;height:100%;background:linear-gradient(90deg,var(--lav),var(--gold));}
+
+  /* revision */
+  .rev-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .rev-row:last-child{border-bottom:none;}
+  .rev-pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--lav-soft);color:var(--rosewood);}
+
+  /* goals */
+  .goal-card{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px;}
+  .goal-card:last-child{border-bottom:none;}
+  .goal-card.done .gtext{text-decoration:line-through;color:var(--ink-soft);}
+  .goal-card .gtext{font-size:14.5px;}
+  .goal-card .gdate{font-size:11.5px;color:var(--ink-soft);}
+
+  /* timeline day view */
+  .unsched-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line);}
+  .unsched-chip{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:9px;padding:6px 9px;font-size:12px;cursor:grab;display:flex;gap:6px;align-items:center;overflow-wrap:anywhere;}
+  .unsched-chip .x{color:var(--ink-soft);font-size:10px;cursor:pointer;}
+  .timeline-outer{display:flex;max-height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper);}
+  .timeline-hours{width:52px;flex-shrink:0;border-right:1px solid var(--line);}
+  .timeline-hours div{height:48px;font-size:10px;color:var(--ink-soft);text-align:right;padding-right:6px;position:relative;top:-6px;}
+  .timeline-track{position:relative;flex:1;}
+  .timeline-track .hourline{height:48px;border-top:1px dashed var(--line);}
+  .timeline-track .hourline:first-child{border-top:none;}
+  .time-block{position:absolute;left:6px;right:6px;border-radius:9px;padding:4px 8px;font-size:11.5px;overflow:hidden;border-left:4px solid var(--rose);cursor:grab;box-shadow:0 3px 8px -3px rgba(140,74,91,.3);}
+  .time-block.chem{border-left-color:#B99A46;background:#FBF6E8;}
+  .time-block.botany{border-left-color:#7C9C6B;background:#F1F6ED;}
+  .time-block.zoology{border-left-color:#7C8FBE;background:#EEF1FA;}
+  .time-block.practical{border-left-color:var(--teal);background:var(--teal-soft);}
+  .time-block.rose{border-left-color:var(--rose);background:var(--blush);}
+  .time-block .tb-top{display:flex;justify-content:space-between;gap:4px;}
+  .time-block .tb-time{font-size:10px;color:var(--ink-soft);}
+  .time-block .tb-edit{display:flex;gap:4px;margin-top:4px;}
+  .time-block .tb-edit input{padding:2px 4px;font-size:10px;width:64px;}
+  .tb-actions{display:flex;gap:6px;font-size:10px;}
+  .tb-actions span{cursor:pointer;color:var(--ink-soft);}
+  .tb-actions span:hover{color:var(--rosewood);}
+
+  /* rich text toolbar (legacy, unused but kept for compatibility) */
+  .rt-toolbar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:7px;background:var(--blush-2);border-radius:10px;margin-bottom:8px;}
+  .rt-toolbar button{border:1px solid var(--blush-2);background:#fff;border-radius:7px;width:28px;height:28px;font-size:12.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;}
+  .rt-toolbar button:hover{background:var(--blush);}
+  .rt-toolbar button.wide{width:auto;padding:0 8px;}
+  .rt-toolbar select{padding:4px 6px;font-size:11.5px;border-radius:7px;}
+  .rt-toolbar input[type=color]{width:28px;height:28px;padding:2px;border-radius:7px;border:1px solid var(--blush-2);background:#fff;cursor:pointer;}
+  .rt-sep{width:1px;height:20px;background:var(--blush-2);margin:0 3px;}
+  .ncontent-editable{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:90px;font-size:13.5px;background:#fff;outline:none;overflow-x:auto;}
+  .ncontent-editable:focus{border-color:var(--rose);}
+  .img-wrap{position:absolute;cursor:move;border:1px solid transparent;border-radius:8px;}
+  .img-wrap:hover{border-color:var(--blush-2);}
+  .img-wrap.selected{border-color:var(--rosewood);box-shadow:0 0 0 2px var(--blush-2);}
+  .img-wrap img{width:100%;height:100%;display:block;border-radius:8px;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+  .img-resize-handle{position:absolute;width:13px;height:13px;background:var(--rosewood);border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35);display:none;}
+  .img-wrap:hover .img-resize-handle, .img-wrap.selected .img-resize-handle{display:block;}
+  .img-resize-handle.nw{left:-6px;top:-6px;cursor:nwse-resize;}
+  .img-resize-handle.ne{right:-6px;top:-6px;cursor:nesw-resize;}
+  .img-resize-handle.sw{left:-6px;bottom:-6px;cursor:nesw-resize;}
+  .img-resize-handle.se{right:-6px;bottom:-6px;cursor:nwse-resize;}
+  .img-rotate-handle{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:13px;height:13px;background:var(--rosewood);border:2px solid #fff;border-radius:50%;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.35);display:none;}
+  .img-wrap:hover .img-rotate-handle, .img-wrap.selected .img-rotate-handle{display:block;}
+  .img-toolbar{position:absolute;top:-27px;right:0;display:none;gap:4px;}
+  .img-wrap:hover .img-toolbar, .img-wrap.selected .img-toolbar{display:flex;}
+  .img-tbtn{width:20px;height:20px;border-radius:6px;background:var(--rosewood);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35);user-select:none;}
+  .img-crop-overlay{position:absolute;inset:0;border-radius:8px;}
+  .img-crop-rect{position:absolute;border:2px dashed #fff;box-shadow:0 0 0 9999px rgba(58,46,50,.45);cursor:move;}
+  .img-crop-handle{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--rosewood);border-radius:50%;}
+  .img-crop-handle.nw{left:-6px;top:-6px;cursor:nwse-resize;}
+  .img-crop-handle.ne{right:-6px;top:-6px;cursor:nesw-resize;}
+  .img-crop-handle.sw{left:-6px;bottom:-6px;cursor:nesw-resize;}
+  .img-crop-handle.se{right:-6px;bottom:-6px;cursor:nwse-resize;}
+  .img-crop-actions{position:absolute;bottom:-32px;left:0;display:flex;gap:6px;z-index:2;}
+  .img-crop-btn2{padding:4px 10px;font-size:11px;border-radius:7px;border:none;cursor:pointer;font-weight:700;}
+  .img-crop-apply{background:var(--rosewood);color:#fff;}
+  .img-crop-cancel{background:#fff;color:var(--rosewood);border:1px solid var(--blush-2);}
+  .ncontent-editable ul.bullet-arrow{list-style:none;padding-left:4px;}
+  .ncontent-editable ul.bullet-arrow li::before{content:"➜  ";color:var(--rosewood);}
+  .ncontent-editable ul.bullet-dot{list-style:disc;padding-left:22px;}
+  .ncontent-editable ol{padding-left:22px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="mark">🔮</div>
+      <h1>For everything worth it.</h1>
+      <p>✧ manifesting success ✧</p>
+    </div>
+    <div class="navbtn" data-tab="dashboard"><span class="ic">✨</span> Dashboard</div>
+    <div class="navbtn" data-tab="chapters"><span class="ic">🔮</span> Chapters</div>
+    <div class="navbtn" data-tab="planner"><span class="ic">🌙</span> Planner</div>
+    <div class="navbtn" data-tab="studylog"><span class="ic">⭐</span> Study Log</div>
+    <div class="navbtn" data-tab="mocktests"><span class="ic">🌠</span> Mock Tests</div>
+    <div class="navbtn" data-tab="weaktopics"><span class="ic">🧿</span> Weak Topics</div>
+    <div class="navbtn" data-tab="goals"><span class="ic">🌟</span> To-Do</div>
+    <div class="navbtn" data-tab="notepad"><span class="ic">📝</span> Notepad</div>
+    <div class="navbtn" data-tab="timer"><span class="ic">🕯️</span> Focus Timer</div>
+    
+  </nav>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="tab">
+      <div class="page-head"><div><h2>✧ good to see you ✧</h2><div class="sub" id="todayLabel"></div></div></div>
+      <div class="quote-banner"><span id="quoteText">loading…</span><button class="btn round reload-quote" id="reloadQuoteBtn" title="new quote">↻</button></div>
+      <br>
+      <div class="grid cols-3" style="align-items:stretch;">
+        <div class="card" style="display:flex;align-items:center;gap:16px;">
+          <div class="seal"><div class="seal-inner"><b id="streakNum">0</b><span>day streak</span></div></div>
+          <div>
+            <div class="stat-card"><span class="label">Days to NEET</span><span class="value" id="countdownVal">—</span></div>
+            <input type="date" id="examDateInput" style="margin-top:6px;font-size:11px;padding:4px 6px;width:140px;">
+          </div>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Latest Mock Score</span>
+          <span class="value" id="latestMockVal">—</span>
+          <span class="meta" style="font-size:12px;color:var(--ink-soft);" id="mockTrendVal"></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Chapters Mastered</span>
+          <span class="value" id="masteredVal">0 / 0</span>
+          <span style="font-size:12px;color:var(--ink-soft);" id="weakCountVal">0 weak topics flagged</span>
+        </div>
+      </div>
+      <div class="ribbon"><span>neet readiness</span></div>
+      <div class="card readiness-wrap">
+        <svg width="130" height="130" style="flex-shrink:0;">
+          <defs><linearGradient id="readyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#E4A9C4"/><stop offset="55%" stop-color="#C9B6E4"/><stop offset="100%" stop-color="#D9B36A"/>
+          </linearGradient></defs>
+          <circle cx="65" cy="65" r="56" fill="none" stroke="var(--blush)" stroke-width="11"/>
+          <circle id="readyRing" cx="65" cy="65" r="56" fill="none" stroke="url(#readyGrad)" stroke-width="11" stroke-linecap="round" transform="rotate(-90 65 65)"/>
+          <text id="readyText" x="65" y="72" text-anchor="middle" style="font-family:'Cormorant Garamond',serif;font-weight:700;font-size:26px;fill:var(--rosewood);">0</text>
+        </svg>
+        <div class="factor-list" id="readyFactors"></div>
+      </div>
+      <div class="ribbon"><span>today's revision</span></div>
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <input id="manualRevisionInput" placeholder="add a revision topic for today…" style="flex:1;">
+          <button class="btn sm" id="addManualRevisionBtn">+ add</button>
+        </div>
+        <div id="revisionToday"></div>
+      </div>
+      <div class="ribbon"><span>overall progress</span></div>
+      <div class="grid cols-5" id="progressRings"></div>
+      <div class="ribbon"><span>needs a little love</span></div>
+      <div class="card" id="weakPreview"></div>
+    </section>
+
+    <!-- CHAPTERS -->
+    <section id="chapters" class="tab">
+      <div class="page-head"><div><h2>🔮 chapter tracker</h2><div class="sub">read once, revise thrice ✧ tap a chapter to add subtopics</div></div></div>
+      <div class="subject-tabs" id="subjectTabs"></div>
+      <div class="card">
+        <div style="overflow-x:auto;"><table id="chapterTable"></table></div>
+        <div class="add-chapter-row">
+          <input id="newChapterInput" placeholder="add a custom chapter to this subject…">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-soft);font-weight:600;"><input type="checkbox" id="newChapterTop"> add to top</label>
+          <button class="btn sm" id="addChapterBtn">+ add chapter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="planner" class="tab">
+      <div class="page-head"><div><h2>🌙 planner</h2><div class="sub">align your week, one starry day at a time</div></div></div>
+      <div class="planner-toolbar">
+        <div class="view-switch">
+          <button data-view="day" class="active">Day</button>
+          <button data-view="week">Week</button>
+          <button data-view="month">Month</button>
+        </div>
+        <div id="plannerNav" style="display:flex;gap:8px;align-items:center;"></div>
+      </div>
+      <div class="planner-layout">
+        <div class="card pool" id="poolCard"></div>
+        <div id="plannerMain"></div>
+      </div>
+    </section>
+
+    <!-- STUDY LOG -->
+    <section id="studylog" class="tab">
+      <div class="page-head"><div><h2>⭐ study log</h2><div class="sub">every hour counted is a promise kept</div></div></div>
+      <div class="grid cols-3">
+        <div class="card" style="grid-column:span 1;">
+          <h3 style="margin:0 0 10px;font-size:18px;">add entry</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div><label>Date</label><input type="date" id="logDate"></div>
+            <div><label>Subject</label><select id="logSubject"></select></div>
+            <div><label>Chapter</label><select id="logChapter"></select></div>
+            <div class="hm-row">
+              <div><label>Hours</label><input type="number" min="0" step="1" id="logHours" placeholder="0"></div>
+              <div><label>Minutes</label><input type="number" min="0" max="59" step="1" id="logMinutes" placeholder="0"></div>
+            </div>
+            <div><label>Notes</label><textarea id="logNotes" rows="2" placeholder="what did you cover?"></textarea></div>
+            <button class="btn" id="addLogBtn">Save entry</button>
+          </div>
+        </div>
+        <div class="card" style="grid-column:span 2;">
+          <h3 style="margin:0 0 10px;font-size:18px;">recent entries</h3>
+          <div id="logList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCK TESTS -->
+    <section id="mocktests" class="tab">
+      <div class="page-head"><div><h2>🌠 mock tests</h2><div class="sub">the score is feedback, not a verdict</div></div></div>
+      <div class="grid cols-3">
+        <div class="card" style="grid-column:span 1;">
+          <h3 style="margin:0 0 10px;font-size:18px;">add result</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div><label>Test type</label>
+              <select id="mockType">
+                <option value="full">Full Mock (720)</option>
+                <option value="subject">Single Subject Test</option>
+                <option value="chapter">Single Chapter Test</option>
+              </select>
+            </div>
+            <div><label>Date</label><input type="date" id="mockDate"></div>
+            <div><label>Test name</label><input type="text" id="mockName" placeholder="e.g. Full Test 11"></div>
+
+            <div id="fullFields" style="display:flex;flex-direction:column;gap:10px;">
+              <div><label>Physics /180</label><input type="number" id="mockPhy" min="0" max="180"></div>
+              <div><label>Chemistry /180</label><input type="number" id="mockChem" min="0" max="180"></div>
+              <div><label>Biology /360</label><input type="number" id="mockBio" min="0" max="360"></div>
+            </div>
+            <div id="subChapFields" style="display:none;flex-direction:column;gap:10px;">
+              <div><label>Subject</label><select id="mockSubjSel"></select></div>
+              <div id="mockChapWrap" style="display:none;"><label>Chapter</label><select id="mockChapSel"></select></div>
+              <div><label>Score</label><input type="number" id="mockScore" placeholder="marks scored"></div>
+              <div><label>Max marks</label><input type="number" id="mockMax" placeholder="e.g. 180"></div>
+            </div>
+            <button class="btn" id="addMockBtn">Save result</button>
+          </div>
+        </div>
+        <div class="card" style="grid-column:span 2;">
+          <canvas id="mockChart" height="230"></canvas>
+        </div>
+      </div>
+      <br>
+      <div class="card"><h3 style="margin:0 0 10px;font-size:17px;">full mocks</h3><div style="overflow-x:auto;"><table id="mockTable"></table></div></div>
+      <br>
+      <div class="card"><h3 style="margin:0 0 10px;font-size:17px;">subject & chapter tests</h3><div style="overflow-x:auto;"><table id="subChapTable"></table></div></div>
+    </section>
+
+    <!-- WEAK TOPICS -->
+    <section id="weaktopics" class="tab">
+      <div class="page-head"><div><h2>🧿 weak topics</h2><div class="sub">warded, watched, and worked on</div></div></div>
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="manualWeakSubject" style="min-width:120px;"></select>
+          <input id="manualWeakInput" placeholder="add anything else you're shaky on…" style="flex:1;min-width:200px;">
+          <button class="btn sm" id="addManualWeakBtn">+ add</button>
+        </div>
+      </div>
+      <div class="card"><div id="weakList"></div></div>
+    </section>
+
+    <!-- GOALS -->
+    <section id="goals" class="tab">
+      <div class="page-head"><div><h2>🌟 to-do</h2><div class="sub">small promises to your future self, ticked off one by one</div></div></div>
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="goalText" placeholder="e.g. finish Organic Chemistry basics" style="flex:1;min-width:200px;">
+          <button class="btn sm" id="addGoalBtn">+ add to-do</button>
+        </div>
+      </div>
+      <div class="card"><div id="goalList"></div></div>
+    </section>
+
+    <!-- NOTEPAD -->
+    <section id="notepad" class="tab">
+      <div class="page-head"><div><h2>📝 notepad</h2><div class="sub">formulas, tricks, and things you'll thank yourself for writing down</div></div></div>
+      <div class="subject-tabs" id="noteSubjectTabs"></div>
+      <div class="card" style="margin-bottom:16px;">
+        <button class="btn sm" id="addNoteBtn">+ new note</button>
+      </div>
+      <div id="noteList"></div>
+    </section>
+
+    <!-- TIMER -->
+    <section id="timer" class="tab">
+      <div class="page-head"><div><h2>🕯️ focus timer</h2><div class="sub">light the candle, begin the ritual</div></div></div>
+      <div class="card timer-wrap">
+        <div class="timer-modes">
+          <button data-mode="pomodoro" class="active">Pomodoro</button>
+          <button data-mode="countdown">Countdown</button>
+          <button data-mode="stopwatch">Stopwatch</button>
+        </div>
+        <div class="timer-ring">
+          <svg width="230" height="230">
+            <defs>
+              <linearGradient id="auraGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E4A9C4"/>
+                <stop offset="45%" stop-color="#C9B6E4"/>
+                <stop offset="100%" stop-color="#D9B36A"/>
+              </linearGradient>
+            </defs>
+            <circle class="bg" cx="115" cy="115" r="100" fill="none" stroke-width="12"/>
+            <circle class="fg" id="timerFg" cx="115" cy="115" r="100" fill="none" stroke-width="12" stroke-dasharray="628" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-center"><div class="t" id="timerDisplay">25:00</div><div class="m" id="timerModeLabel">focus</div></div>
+        </div>
+        <div class="timer-settings" id="pomodoroSettings">
+          <div><label>Focus (min)</label><input type="number" id="focusMin" value="25" min="1"></div>
+          <div><label>Short break (min)</label><input type="number" id="breakMin" value="5" min="1"></div>
+          <div><label>Long break (min)</label><input type="number" id="longBreakMin" value="15" min="1"></div>
+        </div>
+        <div class="timer-settings" id="countdownSettings" style="display:none;">
+          <div><label>Countdown (min)</label><input type="number" id="countdownMin" value="30" min="1"></div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn" id="timerStart">Start</button>
+          <button class="btn ghost" id="timerPause">Pause</button>
+          <button class="btn ghost" id="timerReset">Reset</button>
+        </div>
+        <div class="session-row">
+          <span>sessions completed today: <b id="sessionCount">0</b></span>
+          <span class="session-dots" id="sessionDots"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const CHAPTER_DATA = {
+  physics: [["Physical World","L"],["Units and Measurements","M"],["Motion in a Straight Line","M"],["Motion in a Plane","M"],["Laws of Motion","M"],["Work, Energy and Power","M"],["System of Particles and Rotational Motion","H"],["Gravitation","M"],["Mechanical Properties of Solids","L"],["Mechanical Properties of Fluids","M"],["Thermal Properties of Matter","M"],["Thermodynamics","M"],["Kinetic Theory","L"],["Oscillations","M"],["Waves","M"],["Electric Charges and Fields","H"],["Electrostatic Potential and Capacitance","H"],["Current Electricity","H"],["Moving Charges and Magnetism","H"],["Magnetism and Matter","M"],["Electromagnetic Induction","M"],["Alternating Current","M"],["Electromagnetic Waves","L"],["Ray Optics and Optical Instruments","H"],["Wave Optics","M"],["Dual Nature of Radiation and Matter","M"],["Atoms","M"],["Nuclei","M"],["Semiconductor Electronics","H"]],
+  chemistry: [["Some Basic Concepts of Chemistry","M"],["Structure of Atom","H"],["Classification of Elements and Periodicity","M"],["Chemical Bonding and Molecular Structure","H"],["States of Matter","M"],["Thermodynamics","M"],["Equilibrium","H"],["Redox Reactions","M"],["Hydrogen","L"],["s-Block Elements","M"],["p-Block Elements (Group 13 & 14)","M"],["Organic Chemistry: Basic Principles","H"],["Hydrocarbons","M"],["Solid State","M"],["Solutions","M"],["Electrochemistry","M"],["Chemical Kinetics","M"],["p-Block Elements (Group 15-18)","H"],["d and f Block Elements","M"],["Coordination Compounds","H"],["Haloalkanes and Haloarenes","M"],["Alcohols, Phenols and Ethers","M"],["Aldehydes, Ketones and Carboxylic Acids","H"],["Amines","M"],["Biomolecules","H"],["Polymers","L"],["Chemistry in Everyday Life","L"]],
+  botany: [["The Living World","L"],["Biological Classification","M"],["Plant Kingdom","H"],["Morphology of Flowering Plants","M"],["Anatomy of Flowering Plants","M"],["Cell: The Unit of Life","H"],["Cell Cycle and Cell Division","H"],["Photosynthesis in Higher Plants","H"],["Respiration in Plants","M"],["Plant Growth and Development","M"],["Sexual Reproduction in Flowering Plants","H"],["Principles of Inheritance and Variation","H"],["Molecular Basis of Inheritance","H"],["Microbes in Human Welfare","M"],["Biotechnology: Principles and Processes","M"],["Biotechnology and its Applications","M"],["Organisms and Populations","H"],["Ecosystem","H"],["Biodiversity and Conservation","M"]],
+  zoology: [["Animal Kingdom","H"],["Structural Organisation in Animals","M"],["Digestion and Absorption","M"],["Breathing and Exchange of Gases","M"],["Body Fluids and Circulation","H"],["Excretory Products and their Elimination","M"],["Locomotion and Movement","M"],["Neural Control and Coordination","H"],["Chemical Coordination and Integration","M"],["Human Reproduction","H"],["Reproductive Health","M"],["Human Health and Disease","H"],["Evolution","M"]],
+  practical: [["Physics Experimental Skills","H"],["Chemistry Experimental Skills","H"],["Biology Experimental Skills (Spotting & Practicals)","H"]]
+};
+const SUBJECT_ORDER = ['physics','chemistry','botany','zoology','practical'];
+const SUBJECT_LABEL = {physics:"Physics",chemistry:"Chemistry",botany:"Botany",zoology:"Zoology",practical:"Practical"};
+const SUBJECT_CLASS = {physics:"",chemistry:"chem",botany:"botany",zoology:"zoology",practical:"practical"};
+const NOTE_SUBJECTS = [...SUBJECT_ORDER,'others'];
+const NOTE_LABEL = {...SUBJECT_LABEL, others:"Others"};
+const INTERVALS = [
+  {key:'d1',days:1,label:'Day 1'},{key:'d3',days:3,label:'Day 3'},{key:'d7',days:7,label:'Day 7'},
+  {key:'d15',days:15,label:'Day 15'},{key:'d30',days:30,label:'Day 30'},{key:'d60',days:60,label:'Day 60'}
+];
+const QUOTES = [
+  "The seat you want is being reserved for the version of you that didn't quit.",
+  "Slow revision beats fast forgetting.",
+  "You are not behind. You are exactly where your effort has placed you, keep placing it forward.",
+  "Every chapter you master today is a patient you'll understand better tomorrow.",
+  "Discipline is just self-respect in a study timetable.",
+  "One more pass. One more page. One more day closer.",
+  "Repeaters don't fail twice, they refine twice.",
+  "Your coat is being stitched in a library somewhere. Show up for it.",
+  "Aura isn't given. It's built one focused hour at a time.",
+  "The syllabus doesn't care how you feel about it today. Open the book anyway.",
+  "Small daily revisions compound into an unshakeable memory.",
+  "You're not competing with toppers. You're competing with yesterday's you."
+];
+
+function uid(){return Math.random().toString(36).slice(2,10);}
+function pad2(n){return String(n).padStart(2,'0');}
+function todayStr(d=new Date()){const y=d.getFullYear();const m=pad2(d.getMonth()+1);const day=pad2(d.getDate());return `${y}-${m}-${day}`;}
+function fmtLong(dStr){const d=new Date(dStr+'T00:00:00');return d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});}
+function fmtDMY(dStr){ if(!dStr) return '—'; const [y,m,d]=dStr.split('-'); return `${d}/${m}/${y}`; }
+function addDays(dStr,days){ const d=new Date(dStr+'T00:00:00'); d.setDate(d.getDate()+days); return todayStr(d); }
+function dmyToIso(str){
+  if(!str) return null;
+  const m = str.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const day=parseInt(m[1]), mon=parseInt(m[2]), yr=parseInt(m[3]);
+  if(mon<1||mon>12||day<1||day>31) return null;
+  return `${yr}-${pad2(mon)}-${pad2(day)}`;
+}
+function wireDmyInput(el){
+  el.addEventListener('input', ()=>{
+    let v = el.value.replace(/[^\d]/g,'').slice(0,8);
+    let out = v;
+    if(v.length>4) out = v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4);
+    else if(v.length>2) out = v.slice(0,2)+'/'+v.slice(2);
+    el.value = out;
+  });
+}
+function minutesOf(t){ if(!t) return 0; const [h,m]=t.split(':').map(Number); return h*60+m; }
+
+let state = null;
+
+function freshChapters(){
+  const chapters = {};
+  for(const subj of SUBJECT_ORDER){
+    chapters[subj] = CHAPTER_DATA[subj].map(([name,w])=>({
+      id:uid(), name, weightage:w, read:false, pass1:false, pass2:false, pass3:false, weak:false,
+      subtopics:[], readDate:null, revisionLog:{d1:false,d3:false,d7:false,d15:false,d30:false,d60:false}
+    }));
+  }
+  return chapters;
+}
+function defaultNotes(){ const n={}; NOTE_SUBJECTS.forEach(s=>n[s]=[]); return n; }
+
+function defaultState(){
+  return {
+    examDate: "2027-05-04",
+    chapters: freshChapters(),
+    poolOthers: [],
+    plannerTasks: {},
+    studyLog: [],
+    mockTests: [],
+    weakManual: [],
+    notes: defaultNotes(),
+    goals: [],
+    colorMemory: {text:[], highlight:[]},
+    lastTab: 'dashboard',
+    quoteIndex: null,
+    revisionManual: [],
+    revisionDismissed: []
+  };
+}
+
+/* ---- storage with fallback (works inside Claude artifact AND as a standalone hosted file) ---- */
+const STORAGE_KEY = 'neet-tracker-state-v3';
+async function storageGet(key){
+  try{
+    if(window.storage && typeof window.storage.get === 'function'){
+      const r = await window.storage.get(key, false);
+      return r ? r.value : null;
+    }
+  }catch(e){ /* key may not exist yet, or window.storage unavailable */ }
+  try{ return localStorage.getItem(key); }catch(e){ return null; }
+}
+async function storageSet(key, val){
+  let ok=false;
+  try{
+    if(window.storage && typeof window.storage.set === 'function'){
+      const r = await window.storage.set(key, val, false);
+      if(r) ok=true;
+    }
+  }catch(e){}
+  try{ localStorage.setItem(key, val); ok=true; }catch(e){}
+  return ok;
+}
+
+function ensureDateBucket(dStr){
+  if(!state.plannerTasks[dStr]) state.plannerTasks[dStr] = {unscheduled:[], timed:[]};
+  if(!state.plannerTasks[dStr].unscheduled) state.plannerTasks[dStr].unscheduled=[];
+  if(!state.plannerTasks[dStr].timed) state.plannerTasks[dStr].timed=[];
+  return state.plannerTasks[dStr];
+}
+
+async function loadState(){
+  let raw=null;
+  try{ raw = await storageGet(STORAGE_KEY); }catch(e){}
+  if(raw){
+    try{ state = JSON.parse(raw); }catch(e){ state = null; }
+  }
+  if(!state) state = defaultState();
+  // backfill fields for safety across versions
+  if(!state.chapters) state.chapters = freshChapters();
+  SUBJECT_ORDER.forEach(subj=>{
+    if(!state.chapters[subj]) state.chapters[subj]=[];
+    state.chapters[subj].forEach(c=>{
+      if(!c.subtopics) c.subtopics=[];
+      if(c.readDate===undefined) c.readDate=null;
+      if(!c.revisionLog) c.revisionLog={d1:false,d3:false,d7:false,d15:false,d30:false,d60:false};
+    });
+  });
+  if(!state.poolOthers) state.poolOthers=[];
+  if(!state.plannerTasks) state.plannerTasks={};
+  for(const k in state.plannerTasks){
+    if(Array.isArray(state.plannerTasks[k])){
+      state.plannerTasks[k] = {unscheduled: state.plannerTasks[k], timed:[]};
+    }
+    ensureDateBucket(k);
+  }
+  if(!state.studyLog) state.studyLog=[];
+  state.studyLog.forEach(e=>{ if(e.minutes===undefined) e.minutes=0; if(e.hours===undefined) e.hours=0; });
+  if(!state.mockTests) state.mockTests=[];
+  state.mockTests.forEach(m=>{ if(!m.type) m.type='full'; });
+  if(!state.weakManual) state.weakManual=[];
+  if(!state.notes) state.notes=defaultNotes();
+  NOTE_SUBJECTS.forEach(s=>{
+    if(!state.notes[s]) state.notes[s]=[];
+    state.notes[s].forEach(n=>{
+      if(!n.images) n.images=[];
+      if(n.images.length){
+        n.content = (n.content||'') + n.images.map(img=>`<img src="${img}">`).join('');
+        n.images = [];
+      }
+    });
+  });
+  if(!state.goals) state.goals=[];
+  if(!state.colorMemory) state.colorMemory = {text:[], highlight:[]};
+  if(!state.colorMemory.text) state.colorMemory.text=[];
+  if(!state.colorMemory.highlight) state.colorMemory.highlight=[];
+  if(!state.revisionManual) state.revisionManual=[];
+  if(!state.revisionDismissed) state.revisionDismissed=[];
+  if(!state.lastTab) state.lastTab='dashboard';
+  if(state.quoteIndex===undefined) state.quoteIndex=null;
+}
+
+let saveTimer=null;
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async ()=>{
+    try{ await storageSet(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ console.error('save failed', e); }
+  }, 200);
+}
+
+/* ================= NAV ================= */
+const VALID_TABS = ['dashboard','chapters','planner','studylog','mocktests','weaktopics','goals','notepad','timer'];
+function activateTab(tab){
+  if(!VALID_TABS.includes(tab)) tab='dashboard';
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.id===tab));
+  state.lastTab = tab; saveState();
+  if(tab==='mocktests') renderMockChart();
+  if(tab==='notepad') renderNoteList();
+  if(tab==='goals') renderGoalList();
+  if(tab==='dashboard') renderDashboard();
+}
+document.querySelectorAll('.navbtn').forEach(btn=>{
+  btn.addEventListener('click',()=> activateTab(btn.dataset.tab));
+});
+
+/* ================= DASHBOARD ================= */
+function computeStreak(){
+  const dates = new Set(state.studyLog.map(e=>e.date));
+  let streak=0; let d=new Date();
+  if(!dates.has(todayStr(d))) d.setDate(d.getDate()-1);
+  while(dates.has(todayStr(d))){ streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function subjectProgress(subj){
+  const chs = state.chapters[subj]||[];
+  if(!chs.length) return 0;
+  let sum=0;
+  chs.forEach(c=>{ sum += [c.read,c.pass1,c.pass2,c.pass3].filter(Boolean).length/4; });
+  return Math.round((sum/chs.length)*100);
+}
+function computeDueRevisions(){
+  const due=[]; const today = todayStr();
+  SUBJECT_ORDER.forEach(subj=>{
+    (state.chapters[subj]||[]).forEach(c=>{
+      if(!c.readDate) return;
+      INTERVALS.forEach(iv=>{
+        if(c.revisionLog && c.revisionLog[iv.key]) return;
+        const dd = addDays(c.readDate, iv.days);
+        const key = `${c.id}_${iv.key}`;
+        if(dd<=today && !(state.revisionDismissed||[]).includes(key)) due.push({subj, chId:c.id, name:c.name, interval:iv, dueDate:dd, key});
+      });
+    });
+  });
+  due.sort((a,b)=> a.interval.days-b.interval.days);
+  return due;
+}
+function computeReadiness(){
+  // Syllabus completion: 0 until chapters are actually marked
+  let tp=0,tc=0; SUBJECT_ORDER.forEach(s=>{ tp+=subjectProgress(s); tc++; });
+  const f1 = tc? tp/tc : 0;
+
+  // Revision consistency: 0 until at least one revision has ever come due
+  let dueTotal=0, doneTotal=0;
+  SUBJECT_ORDER.forEach(subj=> (state.chapters[subj]||[]).forEach(c=>{
+    if(!c.readDate) return;
+    INTERVALS.forEach(iv=>{
+      const dd = addDays(c.readDate, iv.days);
+      if(dd<=todayStr()){ dueTotal++; if(c.revisionLog && c.revisionLog[iv.key]) doneTotal++; }
+    });
+  }));
+  const f2 = dueTotal? (doneTotal/dueTotal*100) : 0;
+
+  // Mock average: 0 until a full mock has been logged
+  const fullMocks = state.mockTests.filter(m=>m.type==='full').sort((a,b)=>a.date.localeCompare(b.date));
+  const recent = fullMocks.slice(-5);
+  const f3 = recent.length? (recent.reduce((s,m)=>s+m.total,0)/recent.length/720*100) : 0;
+
+  const score = Math.round((f1+f2+f3)/3);
+  return { score, factors:[
+    {label:'Syllabus completion', val:Math.round(f1)},
+    {label:'Revision consistency', val:Math.round(f2)},
+    {label:'Mock average', val:Math.round(f3)}
+  ]};
+}
+function renderReadiness(){
+  const {score, factors} = computeReadiness();
+  const r=56, circ=2*Math.PI*r, off=circ*(1-score/100);
+  const ring = document.getElementById('readyRing');
+  ring.setAttribute('stroke-dasharray', circ);
+  ring.setAttribute('stroke-dashoffset', off);
+  document.getElementById('readyText').textContent = score;
+  document.getElementById('readyFactors').innerHTML = factors.map(f=>
+    `<div class="factor-row"><span>${f.label}</span><span class="fbar"><i style="width:${f.val}%"></i></span><span>${f.val}%</span></div>`
+  ).join('') + `<div class="gauge-label" style="text-align:left;margin-top:2px;">score out of 100 · updates as you log data</div>`;
+}
+function renderRevisionToday(){
+  const due = computeDueRevisions();
+  const el = document.getElementById('revisionToday');
+  if(!due.length){
+    el.innerHTML = '<div class="empty">nothing due today, inbox zero ✨</div>';
+    return;
+  }
+  el.innerHTML = due.slice(0,12).map(d=>`
+      <div class="rev-row">
+        <span><span class="rev-pill">${d.interval.label}</span> ${SUBJECT_LABEL[d.subj]} — ${d.name}</span>
+        <span style="display:flex;gap:8px;align-items:center;">
+          <button class="btn ghost sm" data-subj="${d.subj}" data-id="${d.chId}" data-key="${d.interval.key}">mark revised</button>
+          <span class="icon-x" data-dismiss="${d.key}" title="remove from today">✕</span>
+        </span>
+      </div>`).join('');
+  el.querySelectorAll('button[data-key]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const c = state.chapters[b.dataset.subj].find(c=>c.id===b.dataset.id);
+      if(c){ c.revisionLog[b.dataset.key]=true; saveState(); renderRevisionToday(); renderReadiness(); }
+    });
+  });
+  el.querySelectorAll('[data-dismiss]').forEach(x=>{
+    x.addEventListener('click',()=>{
+      if(!state.revisionDismissed) state.revisionDismissed=[];
+      state.revisionDismissed.push(x.dataset.dismiss);
+      saveState(); renderRevisionToday();
+    });
+  });
+}
+function renderDashboard(){
+  document.getElementById('todayLabel').textContent = fmtLong(todayStr()) + ' · ' + fmtDMY(todayStr());
+  if(state.quoteIndex===null) state.quoteIndex = new Date().getDate()%QUOTES.length;
+  document.getElementById('quoteText').textContent = "“ " + QUOTES[state.quoteIndex] + " ”";
+  document.getElementById('streakNum').textContent = computeStreak();
+
+  document.getElementById('examDateInput').value = state.examDate;
+  const days = Math.max(0, Math.ceil((new Date(state.examDate) - new Date(todayStr()))/86400000));
+  document.getElementById('countdownVal').textContent = days;
+
+  const mocks = state.mockTests.filter(m=>m.type==='full').slice().sort((a,b)=>a.date.localeCompare(b.date));
+  if(mocks.length){
+    const last = mocks[mocks.length-1];
+    document.getElementById('latestMockVal').textContent = last.total + " / 720";
+    if(mocks.length>1){
+      const diff = last.total - mocks[mocks.length-2].total;
+      document.getElementById('mockTrendVal').textContent = (diff>=0?"↑ +":"↓ ")+diff+" vs previous";
+    } else { document.getElementById('mockTrendVal').textContent = fmtDMY(last.date); }
+  } else {
+    document.getElementById('latestMockVal').textContent = "—";
+    document.getElementById('mockTrendVal').textContent = "no mocks logged yet";
+  }
+
+  let total=0, mastered=0, weak=0;
+  SUBJECT_ORDER.forEach(subj=>{ (state.chapters[subj]||[]).forEach(c=>{ total++; if(c.read&&c.pass1&&c.pass2&&c.pass3) mastered++; if(c.weak) weak++; }); });
+  document.getElementById('masteredVal').textContent = `${mastered} / ${total}`;
+  document.getElementById('weakCountVal').textContent = `${weak+state.weakManual.filter(w=>!w.resolved).length} weak topics flagged`;
+
+  const ringsEl = document.getElementById('progressRings');
+  ringsEl.innerHTML='';
+  SUBJECT_ORDER.forEach(subj=>{
+    const pct = subjectProgress(subj);
+    const r=52, circ=2*Math.PI*r, off=circ*(1-pct/100);
+    ringsEl.innerHTML += `<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <svg width="110" height="110">
+        <circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--blush)" stroke-width="9"/>
+        <circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--rose)" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="${circ}" stroke-dashoffset="${off}" transform="rotate(-90 55 55)"/>
+        <text x="55" y="61" text-anchor="middle" class="pct">${pct===100?'✨':pct+'%'}</text>
+      </svg>
+      <div class="ring-label">${SUBJECT_LABEL[subj]}</div>
+    </div>`;
+  });
+
+  const weakPreview = document.getElementById('weakPreview');
+  const flagged = [];
+  SUBJECT_ORDER.forEach(subj=> (state.chapters[subj]||[]).forEach(c=>{ if(c.weak) flagged.push(SUBJECT_LABEL[subj]+" — "+c.name); }));
+  state.weakManual.filter(w=>!w.resolved).forEach(w=>flagged.push(w.text));
+  weakPreview.innerHTML = flagged.length ? flagged.slice(0,6).map(f=>`<div class="log-row"><span>🧿 ${f}</span></div>`).join('') : "<div class=\"empty\">nothing flagged, you're on top of things ✨</div>";
+
+  renderReadiness();
+  renderRevisionToday();
+}
+document.getElementById('examDateInput').addEventListener('change', e=>{
+  if(e.target.value){ state.examDate = e.target.value; saveState(); }
+  renderDashboard();
+});
+document.getElementById('reloadQuoteBtn').addEventListener('click', ()=>{
+  let idx;
+  do{ idx = Math.floor(Math.random()*QUOTES.length); }while(QUOTES.length>1 && idx===state.quoteIndex);
+  state.quoteIndex = idx; saveState();
+  document.getElementById('quoteText').textContent = "“ " + QUOTES[idx] + " ”";
+});
+
+/* ================= CHAPTERS ================= */
+let currentSubject='physics';
+const expandedChapters = new Set();
+function renderSubjectTabs(){
+  const el = document.getElementById('subjectTabs');
+  el.innerHTML = SUBJECT_ORDER.map(s=>`<button data-subj="${s}" class="${s===currentSubject?'active':''}">${SUBJECT_LABEL[s]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{currentSubject=b.dataset.subj; renderSubjectTabs(); renderChapterTable();}));
+}
+function renderChapterTable(){
+  const chs = state.chapters[currentSubject];
+  let html = `<thead><tr><th></th><th>Chapter</th><th>Weight</th><th>Progress</th><th style="text-align:center;">Read</th><th style="text-align:center;">Pass 1</th><th style="text-align:center;">Pass 2</th><th style="text-align:center;">Pass 3</th><th style="text-align:center;">Weak?</th><th></th></tr></thead><tbody>`;
+  chs.forEach(c=>{
+    const pct = Math.round([c.read,c.pass1,c.pass2,c.pass3].filter(Boolean).length/4*100);
+    const isOpen = expandedChapters.has(c.id);
+    html += `<tr class="chrow" draggable="true" data-chid="${c.id}">
+      <td><span class="expand-btn" data-id="${c.id}">${isOpen?'▾':'▸'}</span></td>
+      <td>
+        <span class="drag-handle" title="drag to reorder">⠿</span>
+        ${c.name}
+      </td>
+      <td><span class="tag ${c.weightage}">${c.weightage==='H'?'High':c.weightage==='M'?'Med':'Low'}</span></td>
+      <td><span class="progress-mini"><i style="width:${pct}%"></i></span></td>
+      <td style="text-align:center;"><span class="bow-toggle ${c.read?'on':''}" data-id="${c.id}" data-field="read">${c.read?'🎀':''}</span></td>
+      <td style="text-align:center;"><span class="bow-toggle ${c.pass1?'on':''}" data-id="${c.id}" data-field="pass1">${c.pass1?'✓':''}</span></td>
+      <td style="text-align:center;"><span class="bow-toggle ${c.pass2?'on':''}" data-id="${c.id}" data-field="pass2">${c.pass2?'✓':''}</span></td>
+      <td style="text-align:center;"><span class="bow-toggle ${c.pass3?'on':''}" data-id="${c.id}" data-field="pass3">${c.pass3?'✓':''}</span></td>
+      <td style="text-align:center;"><span class="bow-toggle weak ${c.weak?'on':''}" data-id="${c.id}" data-field="weak">${c.weak?'🧿':''}</span></td>
+      <td><span class="icon-x" data-del="${c.id}">✕</span></td>
+    </tr>`;
+    if(isOpen){
+      html += `<tr class="subrow" data-sub-for="${c.id}"><td colspan="10">
+        ${c.subtopics.length? c.subtopics.map(st=>`<div class="subtopic-item ${st.done?'done':''}"><input type="checkbox" ${st.done?'checked':''} data-ch="${c.id}" data-st="${st.id}" class="stDone"><span>${st.text}</span><span class="icon-x stDel" data-ch="${c.id}" data-st="${st.id}" style="margin-left:auto;">✕</span></div>`).join('') : '<div class="empty" style="padding:2px 0;">no subtopics yet</div>'}
+        <div class="add-inline"><input placeholder="add a subtopic…" data-ch="${c.id}" class="newSubtopic"><button class="btn sm addSubBtn" data-ch="${c.id}">+</button></div>
+      </td></tr>`;
+    }
+  });
+  html += '</tbody>';
+  document.getElementById('chapterTable').innerHTML = html;
+
+  document.querySelectorAll('#chapterTable .expand-btn').forEach(t=>{
+    t.addEventListener('click',()=>{
+      if(expandedChapters.has(t.dataset.id)) expandedChapters.delete(t.dataset.id); else expandedChapters.add(t.dataset.id);
+      renderChapterTable();
+    });
+  });
+  wireChapterRowDrag(chs);
+  document.querySelectorAll('#chapterTable .bow-toggle').forEach(t=>{
+    t.addEventListener('click',()=>{
+      const c = chs.find(c=>c.id===t.dataset.id);
+      const field = t.dataset.field;
+      c[field] = !c[field];
+      if(field==='read'){
+        if(c.read){ c.readDate = todayStr(); c.revisionLog={d1:false,d3:false,d7:false,d15:false,d30:false,d60:false}; }
+        else { c.readDate = null; }
+      }
+      saveState(); renderChapterTable(); renderDashboard();
+    });
+  });
+  document.querySelectorAll('#chapterTable [data-del]').forEach(x=>{
+    x.addEventListener('click',()=>{
+      if(!confirm('Remove this chapter and its subtopics?')) return;
+      state.chapters[currentSubject] = state.chapters[currentSubject].filter(c=>c.id!==x.dataset.del);
+      expandedChapters.delete(x.dataset.del);
+      saveState(); renderChapterTable(); renderDashboard(); renderPool();
+    });
+  });
+  document.querySelectorAll('.stDone').forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      const c = chs.find(c=>c.id===cb.dataset.ch);
+      const st = c.subtopics.find(s=>s.id===cb.dataset.st);
+      if(st) st.done = cb.checked;
+      saveState(); renderChapterTable();
+    });
+  });
+  document.querySelectorAll('.stDel').forEach(x=>{
+    x.addEventListener('click',()=>{
+      const c = chs.find(c=>c.id===x.dataset.ch);
+      c.subtopics = c.subtopics.filter(s=>s.id!==x.dataset.st);
+      saveState(); renderChapterTable(); renderPool();
+    });
+  });
+  document.querySelectorAll('.addSubBtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const input = document.querySelector(`.newSubtopic[data-ch="${b.dataset.ch}"]`);
+      const val = input.value.trim(); if(!val) return;
+      const c = chs.find(c=>c.id===b.dataset.ch);
+      c.subtopics.push({id:uid(), text:val, done:false});
+      input.value='';
+      saveState(); renderChapterTable(); renderPool();
+    });
+  });
+}
+/* generic helper: move item with id=draggedId to just before/after item with id=targetId */
+function moveInArray(arr, draggedId, targetId, placeBefore){
+  const idx = arr.findIndex(x=>x.id===draggedId);
+  if(idx===-1) return;
+  const [item] = arr.splice(idx,1);
+  let targetIdx = arr.findIndex(x=>x.id===targetId);
+  if(targetIdx===-1){ arr.push(item); return; }
+  if(!placeBefore) targetIdx++;
+  arr.splice(targetIdx,0,item);
+}
+let draggingChapterId = null;
+function wireChapterRowDrag(chs){
+  const rows = document.querySelectorAll('#chapterTable tr.chrow');
+  rows.forEach(row=>{
+    row.addEventListener('dragstart', e=>{
+      draggingChapterId = row.dataset.chid;
+      row.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';
+      e.dataTransfer.setData('text/plain', JSON.stringify({reorderChapter:true, chId:row.dataset.chid}));
+    });
+    row.addEventListener('dragend', ()=>{
+      row.classList.remove('dragging');
+      rows.forEach(r=>r.classList.remove('drop-above','drop-below'));
+      draggingChapterId=null;
+    });
+    row.addEventListener('dragover', e=>{
+      if(!draggingChapterId || row.dataset.chid===draggingChapterId) return;
+      e.preventDefault();
+      const rect = row.getBoundingClientRect();
+      const before = (e.clientY - rect.top) < rect.height/2;
+      rows.forEach(r=>r.classList.remove('drop-above','drop-below'));
+      row.classList.add(before?'drop-above':'drop-below');
+    });
+    row.addEventListener('drop', e=>{
+      e.preventDefault();
+      if(!draggingChapterId || row.dataset.chid===draggingChapterId) return;
+      const rect = row.getBoundingClientRect();
+      const before = (e.clientY - rect.top) < rect.height/2;
+      moveInArray(chs, draggingChapterId, row.dataset.chid, before);
+      saveState(); renderChapterTable(); renderPool();
+    });
+  });
+}
+document.getElementById('addChapterBtn').addEventListener('click',()=>{
+  const input = document.getElementById('newChapterInput');
+  const val = input.value.trim(); if(!val) return;
+  const toTop = document.getElementById('newChapterTop').checked;
+  const newCh = {id:uid(), name:val, weightage:'M', read:false,pass1:false,pass2:false,pass3:false,weak:false, subtopics:[], readDate:null, revisionLog:{d1:false,d3:false,d7:false,d15:false,d30:false,d60:false}};
+  if(toTop) state.chapters[currentSubject].unshift(newCh); else state.chapters[currentSubject].push(newCh);
+  input.value=''; document.getElementById('newChapterTop').checked=false;
+  saveState(); renderChapterTable(); renderDashboard(); renderPool();
+});
+
+/* ================= STUDY LOG ================= */
+function populateSubjectSelects(){
+  const sel = document.getElementById('logSubject');
+  sel.innerHTML = SUBJECT_ORDER.map(s=>`<option value="${s}">${SUBJECT_LABEL[s]}</option>`).join('');
+}
+function populateChapterSelect(){
+  const subj = document.getElementById('logSubject').value;
+  const sel = document.getElementById('logChapter');
+  sel.innerHTML = state.chapters[subj].map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+}
+document.getElementById('logSubject').addEventListener('change', populateChapterSelect);
+document.getElementById('logDate').value = todayStr();
+
+function renderLogList(){
+  const el = document.getElementById('logList');
+  const entries = state.studyLog.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40);
+  if(!entries.length){ el.innerHTML='<div class="empty">no entries yet, log your first study session 🕊️</div>'; return; }
+  el.innerHTML = entries.map(e=>`<div class="log-row">
+      <span>📘 <b>${SUBJECT_LABEL[e.subject]||e.subject}</b> — ${e.chapter} ${e.notes?('· '+e.notes):''}</span>
+      <span class="meta">${e.hours||0}h ${e.minutes||0}m · ${fmtDMY(e.date)} <span style="cursor:pointer;color:var(--rose);margin-left:8px;" data-id="${e.id}" class="delLog">✕</span></span>
+    </div>`).join('');
+  el.querySelectorAll('.delLog').forEach(x=>x.addEventListener('click',()=>{
+    state.studyLog = state.studyLog.filter(e=>e.id!==x.dataset.id);
+    saveState(); renderLogList(); renderDashboard();
+  }));
+}
+document.getElementById('addLogBtn').addEventListener('click',()=>{
+  const hours = parseInt(document.getElementById('logHours').value)||0;
+  const minutes = parseInt(document.getElementById('logMinutes').value)||0;
+  if(hours<=0 && minutes<=0){ alert('add how long you studied'); return; }
+  state.studyLog.push({
+    id:uid(), date:document.getElementById('logDate').value||todayStr(),
+    subject:document.getElementById('logSubject').value,
+    chapter:document.getElementById('logChapter').value,
+    hours, minutes, notes:document.getElementById('logNotes').value
+  });
+  document.getElementById('logHours').value=''; document.getElementById('logMinutes').value='';
+  document.getElementById('logNotes').value='';
+  saveState(); renderLogList(); renderDashboard();
+});
+
+/* ================= MOCK TESTS ================= */
+let mockChartInstance=null;
+document.getElementById('mockDate').value = todayStr();
+document.getElementById('mockType').addEventListener('change', ()=>{
+  const t = document.getElementById('mockType').value;
+  document.getElementById('fullFields').style.display = t==='full'?'flex':'none';
+  document.getElementById('subChapFields').style.display = t==='full'?'none':'flex';
+  document.getElementById('mockChapWrap').style.display = t==='chapter'?'block':'none';
+  if(t!=='full') populateMockSubjChap();
+});
+function populateMockSubjChap(){
+  const sel = document.getElementById('mockSubjSel');
+  if(!sel.options.length) sel.innerHTML = SUBJECT_ORDER.map(s=>`<option value="${s}">${SUBJECT_LABEL[s]}</option>`).join('');
+  const chapSel = document.getElementById('mockChapSel');
+  chapSel.innerHTML = state.chapters[sel.value].map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+}
+document.getElementById('mockSubjSel') && document.addEventListener('change', e=>{ if(e.target.id==='mockSubjSel') populateMockSubjChap(); });
+
+function renderMockTable(){
+  const rows = state.mockTests.filter(m=>m.type==='full').slice().sort((a,b)=>b.date.localeCompare(a.date));
+  let html = '<thead><tr><th>Date</th><th>Test</th><th>Phy</th><th>Chem</th><th>Bio</th><th>Total</th><th></th></tr></thead><tbody>';
+  if(!rows.length) html+='<tr><td colspan="7" class="empty">no full mocks yet</td></tr>';
+  rows.forEach(m=>{
+    html += `<tr><td>${fmtDMY(m.date)}</td><td>${m.name||'—'}</td><td>${m.physics}</td><td>${m.chemistry}</td><td>${m.biology}</td><td><b>${m.total}</b></td>
+      <td><span style="cursor:pointer;color:var(--rose);" class="delMock" data-id="${m.id}">✕</span></td></tr>`;
+  });
+  html+='</tbody>';
+  document.getElementById('mockTable').innerHTML=html;
+  document.querySelectorAll('.delMock').forEach(x=>x.addEventListener('click',()=>{
+    state.mockTests = state.mockTests.filter(m=>m.id!==x.dataset.id);
+    saveState(); renderMockTable(); renderSubChapTable(); renderMockChart(); renderDashboard();
+  }));
+}
+function renderSubChapTable(){
+  const rows = state.mockTests.filter(m=>m.type!=='full').slice().sort((a,b)=>b.date.localeCompare(a.date));
+  let html = '<thead><tr><th>Date</th><th>Type</th><th>Subject</th><th>Chapter</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>';
+  if(!rows.length) html+='<tr><td colspan="7" class="empty">no subject/chapter tests yet</td></tr>';
+  rows.forEach(m=>{
+    const pct = m.max? Math.round(m.score/m.max*100) : 0;
+    html += `<tr><td>${fmtDMY(m.date)}</td><td>${m.type==='subject'?'Subject':'Chapter'}</td><td>${SUBJECT_LABEL[m.subject]||''}</td><td>${m.chapter||'—'}</td><td>${m.score}/${m.max}</td><td>${pct}%</td>
+      <td><span style="cursor:pointer;color:var(--rose);" class="delSubChap" data-id="${m.id}">✕</span></td></tr>`;
+  });
+  html+='</tbody>';
+  document.getElementById('subChapTable').innerHTML=html;
+  document.querySelectorAll('.delSubChap').forEach(x=>x.addEventListener('click',()=>{
+    state.mockTests = state.mockTests.filter(m=>m.id!==x.dataset.id);
+    saveState(); renderSubChapTable(); renderDashboard();
+  }));
+}
+function renderMockChart(){
+  const canvas = document.getElementById('mockChart');
+  if(!canvas || typeof Chart==='undefined') return;
+  const mocks = state.mockTests.filter(m=>m.type==='full').slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const labels = mocks.map(m=>fmtDMY(m.date));
+  const data = {
+    labels,
+    datasets:[
+      {label:'Total', data:mocks.map(m=>m.total), borderColor:'#8C4A5B', backgroundColor:'#8C4A5B', tension:.3},
+      {label:'Physics', data:mocks.map(m=>m.physics), borderColor:'#B99A46', backgroundColor:'#B99A46', tension:.3, hidden:true},
+      {label:'Chemistry', data:mocks.map(m=>m.chemistry), borderColor:'#C97B92', backgroundColor:'#C97B92', tension:.3, hidden:true},
+      {label:'Biology', data:mocks.map(m=>m.biology), borderColor:'#7C9C6B', backgroundColor:'#7C9C6B', tension:.3, hidden:true},
+    ]
+  };
+  if(mockChartInstance) mockChartInstance.destroy();
+  mockChartInstance = new Chart(canvas.getContext('2d'), {
+    type:'line', data,
+    options:{responsive:true, plugins:{legend:{position:'bottom', labels:{font:{family:'Quicksand'}}}}, scales:{y:{beginAtZero:true, max:720, min:0}}}
+  });
+}
+document.getElementById('addMockBtn').addEventListener('click',()=>{
+  const type = document.getElementById('mockType').value;
+  const date = document.getElementById('mockDate').value || todayStr();
+  const name = document.getElementById('mockName').value;
+  if(type==='full'){
+    const phy=Math.min(180, Math.max(0, parseFloat(document.getElementById('mockPhy').value)||0));
+    const chem=Math.min(180, Math.max(0, parseFloat(document.getElementById('mockChem').value)||0));
+    const bio=Math.min(360, Math.max(0, parseFloat(document.getElementById('mockBio').value)||0));
+    if(!phy&&!chem&&!bio){ alert('enter at least one section score'); return; }
+    state.mockTests.push({id:uid(), type:'full', date, name, physics:phy, chemistry:chem, biology:bio, total:phy+chem+bio});
+    document.getElementById('mockPhy').value='';document.getElementById('mockChem').value='';document.getElementById('mockBio').value='';
+  } else {
+    const subject = document.getElementById('mockSubjSel').value;
+    const chapter = type==='chapter'? document.getElementById('mockChapSel').value : null;
+    const score = parseFloat(document.getElementById('mockScore').value)||0;
+    const max = parseFloat(document.getElementById('mockMax').value)||0;
+    if(!max){ alert('enter max marks'); return; }
+    state.mockTests.push({id:uid(), type, date, name, subject, chapter, score, max});
+    document.getElementById('mockScore').value=''; document.getElementById('mockMax').value='';
+  }
+  document.getElementById('mockName').value='';
+  saveState(); renderMockTable(); renderSubChapTable(); renderMockChart(); renderDashboard();
+});
+
+/* ================= WEAK TOPICS ================= */
+function renderWeakList(){
+  const el = document.getElementById('weakList');
+  const auto = [];
+  SUBJECT_ORDER.forEach(subj=> (state.chapters[subj]||[]).forEach(c=>{ if(c.weak) auto.push({subj,name:c.name,chId:c.id}); }));
+  let html='';
+  if(auto.length){
+    html += auto.map(a=>`<div class="log-row"><span>🧿 <b>${SUBJECT_LABEL[a.subj]}</b> — ${a.name}</span><span class="meta"><span style="cursor:pointer;color:var(--rosewood);" data-subj="${a.subj}" data-id="${a.chId}" class="unflag">unflag</span></span></div>`).join('');
+  }
+  const manual = state.weakManual.filter(w=>!w.resolved);
+  html += manual.map(w=>`<div class="log-row"><span>📌 ${w.subject?('<b>'+SUBJECT_LABEL[w.subject]+'</b> — '):''}${w.text}</span><span class="meta"><span style="cursor:pointer;color:var(--rosewood);" data-id="${w.id}" class="resolveWeak">resolved</span></span></div>`).join('');
+  el.innerHTML = html || '<div class="empty">nothing flagged, lovely 🌸</div>';
+  el.querySelectorAll('.unflag').forEach(x=>x.addEventListener('click',()=>{
+    const c = state.chapters[x.dataset.subj].find(c=>c.id===x.dataset.id);
+    c.weak=false; saveState(); renderWeakList(); renderChapterTable(); renderDashboard();
+  }));
+  el.querySelectorAll('.resolveWeak').forEach(x=>x.addEventListener('click',()=>{
+    const w = state.weakManual.find(w=>w.id===x.dataset.id); w.resolved=true;
+    saveState(); renderWeakList(); renderDashboard();
+  }));
+}
+function populateWeakSubjectSelect(){
+  document.getElementById('manualWeakSubject').innerHTML = SUBJECT_ORDER.map(s=>`<option value="${s}">${SUBJECT_LABEL[s]}</option>`).join('');
+}
+document.getElementById('addManualWeakBtn').addEventListener('click',()=>{
+  const val = document.getElementById('manualWeakInput').value.trim();
+  if(!val) return;
+  const subject = document.getElementById('manualWeakSubject').value;
+  state.weakManual.push({id:uid(), text:val, subject, resolved:false});
+  document.getElementById('manualWeakInput').value='';
+  saveState(); renderWeakList(); renderDashboard();
+});
+
+/* ================= GOALS ================= */
+document.getElementById('addGoalBtn').addEventListener('click',()=>{
+  const textEl = document.getElementById('goalText');
+  const text = textEl.value.trim();
+  if(!text) return;
+  state.goals.push({id:uid(), text, done:false});
+  textEl.value='';
+  saveState(); renderGoalList();
+});
+function renderGoalList(){
+  const el = document.getElementById('goalList');
+  const goals = state.goals.slice().sort((a,b)=> (a.done===b.done)?0:(a.done?1:-1));
+  if(!goals.length){ el.innerHTML = '<div class="empty">no to-dos yet, add one above ✧</div>'; return; }
+  el.innerHTML = goals.map(g=>{
+    return `<div class="goal-card ${g.done?'done':''}">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input type="checkbox" ${g.done?'checked':''} data-id="${g.id}" class="goalDone">
+        <div class="gtext">${g.text}</div>
+      </div>
+      <span class="icon-x" data-id="${g.id}">✕</span>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.goalDone').forEach(cb=>{
+    cb.addEventListener('change',()=>{ const g=state.goals.find(g=>g.id===cb.dataset.id); g.done=cb.checked; saveState(); renderGoalList(); });
+  });
+  el.querySelectorAll('.icon-x').forEach(x=>{
+    x.addEventListener('click',()=>{ state.goals=state.goals.filter(g=>g.id!==x.dataset.id); saveState(); renderGoalList(); });
+  });
+}
+
+/* ================= NOTEPAD ================= */
+let currentNoteSubject='physics';
+function renderNoteSubjectTabs(){
+  const el = document.getElementById('noteSubjectTabs');
+  el.innerHTML = NOTE_SUBJECTS.map(s=>`<button data-subj="${s}" class="${s===currentNoteSubject?'active':''}">${NOTE_LABEL[s]}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ currentNoteSubject=b.dataset.subj; renderNoteSubjectTabs(); renderNoteList(); }));
+}
+function compressImage(file, cb){
+  const reader = new FileReader();
+  reader.onload = ev=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const maxW = 900;
+      const scale = Math.min(1, maxW/img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.width*scale; canvas.height = img.height*scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      cb(canvas.toDataURL('image/jpeg',0.75));
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function renderNoteList(){
+  const el = document.getElementById('noteList');
+  const notes = state.notes[currentNoteSubject]||[];
+  if(!notes.length){ el.innerHTML = '<div class="card empty">no notes yet in '+NOTE_LABEL[currentNoteSubject]+' — add one above</div>'; return; }
+  el.innerHTML = notes.map(n=>`
+    <div class="note-card" data-id="${n.id}">
+      <div class="nhead">
+        <input class="ntitle" data-id="${n.id}" value="${(n.title||'').replace(/"/g,'&quot;')}" placeholder="title…">
+        <span class="icon-x delNote" data-id="${n.id}">✕ delete</span>
+      </div>
+      <div class="note-toolbar">
+        <button type="button" class="ntb" data-cmd="bold" title="bold"><b>B</b></button>
+        <button type="button" class="ntb" data-cmd="italic" title="italic"><i>I</i></button>
+        <button type="button" class="ntb" data-cmd="underline" title="underline"><u>U</u></button>
+        <span class="ntb-sep"></span>
+        <select class="ntb-fontfamily" title="font family">
+          <option value="'Quicksand', sans-serif" selected>Quicksand</option>
+          <option value="'Cormorant Garamond', serif">Cormorant</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Times New Roman', serif">Times</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Verdana, sans-serif">Verdana</option>
+          <option value="'Courier New', monospace">Courier</option>
+          <option value="'Space Mono', monospace">Space Mono</option>
+          <option value="'Caveat', cursive">Handwritten</option>
+        </select>
+        <input type="number" class="ntb-fontsize" title="font size in px" min="8" max="72" step="1" value="14">
+        <button type="button" class="ntb" data-fontstep="-1" title="smaller">A−</button>
+        <button type="button" class="ntb" data-fontstep="1" title="bigger">A+</button>
+        <span class="ntb-sep"></span>
+        <div class="ntb-colorgroup" data-type="text">
+          <button type="button" class="ntb-textcolor-btn" data-colorbtn="text" title="text colour — click to apply" style="background:#3A2E32;">A</button>
+          <button type="button" class="ntb-caret" data-caret="text" title="choose a colour">▾</button>
+          <div class="color-popover" data-popover="text">
+            <input type="color" class="ntb-colorpicker" data-colorpicker="text" value="#3A2E32" title="pick a text colour">
+            <div class="color-mem" data-memfor="text"></div>
+          </div>
+        </div>
+        <div class="ntb-colorgroup" data-type="highlight">
+          <button type="button" class="ntb-highlight-btn" data-colorbtn="highlight" title="highlight — click to toggle on the selected text" style="background:#FFF3A0;">H</button>
+          <button type="button" class="ntb-caret" data-caret="highlight" title="choose a colour">▾</button>
+          <div class="color-popover" data-popover="highlight">
+            <input type="color" class="ntb-colorpicker" data-colorpicker="highlight" value="#FFF3A0" title="pick a highlight colour">
+            <div class="color-mem" data-memfor="highlight"></div>
+          </div>
+        </div>
+        <span class="ntb-sep"></span>
+        <button type="button" class="ntb" data-bullet="dot" title="bullet dots">• List</button>
+        <button type="button" class="ntb" data-bullet="arrow" title="arrow bullets">➜ List</button>
+        <button type="button" class="ntb" data-bullet="number" title="numbered list">1. List</button>
+        <span class="ntb-sep"></span>
+        <button type="button" class="ntb" data-align="left" title="align left">⇤</button>
+        <button type="button" class="ntb" data-align="center" title="align center">≡</button>
+        <button type="button" class="ntb" data-align="right" title="align right">⇥</button>
+        <span class="ntb-sep"></span>
+        <button type="button" class="ntb" data-photo="1" title="add image">Add image</button>
+        <input type="file" accept="image/*" class="hiddenPhotoInput" style="display:none;">
+      </div>
+      <div class="ncontent-editable" contenteditable="true" data-id="${n.id}">${n.content||''}</div>
+    </div>`).join('');
+
+  el.querySelectorAll('.ntitle').forEach(inp=>{
+    inp.addEventListener('input', ()=>{ const n=notes.find(n=>n.id===inp.dataset.id); n.title=inp.value; saveState(); });
+  });
+  el.querySelectorAll('.delNote').forEach(x=>{
+    x.addEventListener('click',()=>{
+      state.notes[currentNoteSubject] = notes.filter(n=>n.id!==x.dataset.id);
+      saveState(); renderNoteList();
+    });
+  });
+  el.querySelectorAll('.note-card').forEach(card=>{
+    const n = notes.find(n=>n.id===card.dataset.id);
+    const editable = card.querySelector('.ncontent-editable');
+    const changed = migrateBareImages(editable);
+    const onImgChange = ()=>{ n.content = editable.innerHTML; saveState(); };
+    editable.querySelectorAll('.img-wrap').forEach(wrap=> wireImageWrap(wrap, editable, onImgChange));
+    growEditableToFit(editable);
+    if(changed) onImgChange();
+    wireNoteToolbar(card, editable, n);
+  });
+  renderAllColorSwatches();
+}
+
+/* ---- freely draggable, resizable, rotatable, croppable images inside notes ---- */
+function makeImageWrap(src, left, top, width, height){
+  const wrap = document.createElement('div');
+  wrap.className = 'img-wrap';
+  wrap.setAttribute('contenteditable', 'false');
+  wrap.dataset.rotate = '0';
+  wrap.style.left = left+'px';
+  wrap.style.top = top+'px';
+  wrap.style.width = width+'px';
+  wrap.style.height = height+'px';
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.draggable = false;
+  wrap.appendChild(img);
+
+  ['nw','ne','sw','se'].forEach(corner=>{
+    const h = document.createElement('div');
+    h.className = 'img-resize-handle '+corner;
+    wrap.appendChild(h);
+  });
+
+  const rotateHandle = document.createElement('div');
+  rotateHandle.className = 'img-rotate-handle';
+  rotateHandle.title = 'drag to rotate';
+  wrap.appendChild(rotateHandle);
+
+  const toolbar = document.createElement('div');
+  toolbar.className = 'img-toolbar';
+  const cropBtn = document.createElement('div');
+  cropBtn.className = 'img-tbtn img-crop-btn';
+  cropBtn.textContent = '⛶';
+  cropBtn.title = 'crop';
+  const delBtn = document.createElement('div');
+  delBtn.className = 'img-tbtn img-delete';
+  delBtn.textContent = '✕';
+  delBtn.title = 'delete';
+  toolbar.appendChild(cropBtn);
+  toolbar.appendChild(delBtn);
+  wrap.appendChild(toolbar);
+
+  return wrap;
+}
+function growEditableToFit(editable){
+  let maxBottom = 0;
+  editable.querySelectorAll('.img-wrap').forEach(w=>{
+    const top = parseFloat(w.style.top)||0;
+    const h = parseFloat(w.style.height)||0;
+    maxBottom = Math.max(maxBottom, top+h);
+  });
+  editable.style.minHeight = maxBottom ? (maxBottom+16)+'px' : '';
+}
+function migrateBareImages(editable){
+  let changed = false;
+  let i = 0;
+  editable.querySelectorAll('img').forEach(img=>{
+    if(img.closest('.img-wrap')) return;
+    changed = true;
+    let w = parseFloat(img.style.width) || (img.naturalWidth ? Math.min(260, img.naturalWidth) : 200);
+    let h = (img.naturalWidth && img.naturalHeight) ? w*(img.naturalHeight/img.naturalWidth) : 150;
+    const wrap = makeImageWrap(img.src, 10+(i%5)*18, 10+(i%5)*18, Math.round(w), Math.round(h));
+    img.parentNode.replaceChild(wrap, img);
+    i++;
+  });
+  // upgrade image widgets saved by an older version (no rotate/crop controls yet)
+  editable.querySelectorAll('.img-wrap').forEach(wrap=>{
+    if(wrap.querySelector('.img-rotate-handle')) return;
+    changed = true;
+    const oldImg = wrap.querySelector('img');
+    const left = parseFloat(wrap.style.left)||0;
+    const top = parseFloat(wrap.style.top)||0;
+    const width = parseFloat(wrap.style.width) || (oldImg?oldImg.naturalWidth:200) || 200;
+    const height = parseFloat(wrap.style.height) || (oldImg?oldImg.naturalHeight:150) || 150;
+    const fresh = makeImageWrap(oldImg ? oldImg.src : '', left, top, width, height);
+    wrap.replaceWith(fresh);
+  });
+  return changed;
+}
+function wireImageWrap(wrap, editable, onChange){
+  const img = wrap.querySelector('img');
+  const delBtn = wrap.querySelector('.img-delete');
+  const cropBtn = wrap.querySelector('.img-crop-btn');
+  const rotateHandle = wrap.querySelector('.img-rotate-handle');
+
+  function stopAndPrevent(e){ e.stopPropagation(); e.preventDefault(); }
+
+  delBtn.addEventListener('mousedown', stopAndPrevent);
+  delBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    wrap.remove();
+    growEditableToFit(editable);
+    onChange();
+  });
+
+  // drag to reposition (compensates for current rotation so the image follows the cursor)
+  wrap.addEventListener('mousedown', e=>{
+    if(e.target.closest('.img-resize-handle, .img-toolbar, .img-rotate-handle, .img-crop-overlay')) return;
+    document.querySelectorAll('.img-wrap.selected').forEach(w=>{ if(w!==wrap) w.classList.remove('selected'); });
+    wrap.classList.add('selected');
+    e.preventDefault();
+    const startX = e.clientX, startY = e.clientY;
+    const startLeft = parseFloat(wrap.style.left)||0;
+    const startTop = parseFloat(wrap.style.top)||0;
+    const angle = parseFloat(wrap.dataset.rotate)||0;
+    const rad = -angle*Math.PI/180;
+    function onMove(ev){
+      const dx = ev.clientX-startX, dy = ev.clientY-startY;
+      const ldx = dx*Math.cos(rad) - dy*Math.sin(rad);
+      const ldy = dx*Math.sin(rad) + dy*Math.cos(rad);
+      wrap.style.left = Math.max(0, startLeft+ldx)+'px';
+      wrap.style.top = Math.max(0, startTop+ldy)+'px';
+      growEditableToFit(editable);
+    }
+    function onUp(){
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      growEditableToFit(editable);
+      onChange();
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+
+  // resize from any corner, preserving aspect ratio and anchoring the opposite corner
+  wrap.querySelectorAll('.img-resize-handle').forEach(handle=>{
+    const corner = ['nw','ne','sw','se'].find(c=>handle.classList.contains(c));
+    handle.addEventListener('mousedown', e=>{
+      stopAndPrevent(e);
+      const startX = e.clientX, startY = e.clientY;
+      const startW = parseFloat(wrap.style.width)||100;
+      const startH = parseFloat(wrap.style.height)||100;
+      const startLeft = parseFloat(wrap.style.left)||0;
+      const startTop = parseFloat(wrap.style.top)||0;
+      const ratio = startH/startW;
+      function onMove(ev){
+        let dx = ev.clientX-startX;
+        if(corner==='nw' || corner==='sw') dx = -dx;
+        const newW = Math.max(30, startW+dx);
+        const newH = newW*ratio;
+        let newLeft = startLeft, newTop = startTop;
+        if(corner==='nw' || corner==='sw') newLeft = startLeft + (startW-newW);
+        if(corner==='nw' || corner==='ne') newTop = startTop + (startH-newH);
+        wrap.style.width = newW+'px';
+        wrap.style.height = newH+'px';
+        wrap.style.left = Math.max(0,newLeft)+'px';
+        wrap.style.top = Math.max(0,newTop)+'px';
+        growEditableToFit(editable);
+      }
+      function onUp(){
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+        growEditableToFit(editable);
+        onChange();
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+
+  // rotate freely around the image's centre
+  rotateHandle.addEventListener('mousedown', e=>{
+    stopAndPrevent(e);
+    function onMove(ev){
+      const rect = wrap.getBoundingClientRect();
+      const cx = rect.left+rect.width/2, cy = rect.top+rect.height/2;
+      const angle = Math.atan2(ev.clientY-cy, ev.clientX-cx)*180/Math.PI + 90;
+      wrap.dataset.rotate = angle.toFixed(1);
+      wrap.style.transform = `rotate(${angle}deg)`;
+    }
+    function onUp(){
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      onChange();
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+
+  // crop
+  cropBtn.addEventListener('mousedown', stopAndPrevent);
+  cropBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    openCropOverlay(wrap, img, editable, onChange);
+  });
+}
+/* shows a draggable/resizable crop rectangle over the image; Apply redraws just that
+   region onto a canvas (at the source image's real resolution) and swaps it in */
+function openCropOverlay(wrap, img, editable, onChange){
+  if(wrap.querySelector('.img-crop-overlay')) return;
+  const w = wrap.offsetWidth, h = wrap.offsetHeight;
+  const overlay = document.createElement('div');
+  overlay.className = 'img-crop-overlay';
+  overlay.addEventListener('mousedown', e=>e.stopPropagation());
+
+  const rect = document.createElement('div');
+  rect.className = 'img-crop-rect';
+  let rx=0, ry=0, rw=w, rh=h;
+  function paint(){
+    rect.style.left = rx+'px'; rect.style.top = ry+'px';
+    rect.style.width = rw+'px'; rect.style.height = rh+'px';
+  }
+  paint();
+
+  ['nw','ne','sw','se'].forEach(corner=>{
+    const ch = document.createElement('div');
+    ch.className = 'img-crop-handle '+corner;
+    rect.appendChild(ch);
+    ch.addEventListener('mousedown', e=>{
+      e.stopPropagation(); e.preventDefault();
+      const startX=e.clientX, startY=e.clientY;
+      const sx=rx, sy=ry, sw=rw, sh=rh;
+      function onMove(ev){
+        const dx=ev.clientX-startX, dy=ev.clientY-startY;
+        let nx=sx, ny=sy, nw2=sw, nh2=sh;
+        if(corner==='se'){ nw2=sw+dx; nh2=sh+dy; }
+        if(corner==='ne'){ nw2=sw+dx; nh2=sh-dy; ny=sy+dy; }
+        if(corner==='sw'){ nw2=sw-dx; nh2=sh+dy; nx=sx+dx; }
+        if(corner==='nw'){ nw2=sw-dx; nh2=sh-dy; nx=sx+dx; ny=sy+dy; }
+        nw2=Math.max(20,nw2); nh2=Math.max(20,nh2);
+        nx=Math.max(0,Math.min(nx, w-nw2));
+        ny=Math.max(0,Math.min(ny, h-nh2));
+        nw2=Math.min(nw2, w-nx); nh2=Math.min(nh2, h-ny);
+        rx=nx; ry=ny; rw=nw2; rh=nh2;
+        paint();
+      }
+      function onUp(){
+        document.removeEventListener('mousemove', onMove);
+        document.removeEventListener('mouseup', onUp);
+      }
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  });
+
+  rect.addEventListener('mousedown', e=>{
+    if(e.target!==rect) return;
+    e.stopPropagation(); e.preventDefault();
+    const startX=e.clientX, startY=e.clientY;
+    const sx=rx, sy=ry;
+    function onMove(ev){
+      rx = Math.max(0, Math.min(sx+(ev.clientX-startX), w-rw));
+      ry = Math.max(0, Math.min(sy+(ev.clientY-startY), h-rh));
+      paint();
+    }
+    function onUp(){
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+    }
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseup', onUp);
+  });
+
+  const actions = document.createElement('div');
+  actions.className = 'img-crop-actions';
+  const applyBtn = document.createElement('button');
+  applyBtn.type='button'; applyBtn.className='img-crop-btn2 img-crop-apply'; applyBtn.textContent='Apply';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type='button'; cancelBtn.className='img-crop-btn2 img-crop-cancel'; cancelBtn.textContent='Cancel';
+  actions.appendChild(applyBtn); actions.appendChild(cancelBtn);
+
+  overlay.appendChild(rect);
+  overlay.appendChild(actions);
+  wrap.appendChild(overlay);
+
+  applyBtn.addEventListener('mousedown', e=>e.stopPropagation());
+  cancelBtn.addEventListener('mousedown', e=>e.stopPropagation());
+  cancelBtn.addEventListener('click', e=>{ e.stopPropagation(); overlay.remove(); });
+  applyBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const scaleX = (img.naturalWidth||w) / w;
+    const scaleY = (img.naturalHeight||h) / h;
+    const sx = rx*scaleX, sy = ry*scaleY, sw = rw*scaleX, sh = rh*scaleY;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1,Math.round(sw));
+    canvas.height = Math.max(1,Math.round(sh));
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    img.src = canvas.toDataURL('image/jpeg', 0.88);
+    wrap.style.width = rw+'px';
+    wrap.style.height = rh+'px';
+    overlay.remove();
+    growEditableToFit(editable);
+    onChange();
+  });
+}
+function addImageToEditable(editable, dataUrl, onChange){
+  const probe = new Image();
+  probe.onload = ()=>{
+    const existing = editable.querySelectorAll('.img-wrap').length;
+    const maxW = 260;
+    const scale = Math.min(1, maxW/probe.width);
+    const w = Math.max(40, Math.round(probe.width*scale));
+    const h = Math.max(40, Math.round(probe.height*scale));
+    const left = 10 + (existing%5)*18;
+    const top = 10 + (existing%5)*18;
+    const wrap = makeImageWrap(dataUrl, left, top, w, h);
+    editable.appendChild(wrap);
+    wireImageWrap(wrap, editable, onChange);
+    growEditableToFit(editable);
+    onChange();
+  };
+  probe.src = dataUrl;
+}
+
+/* apply a pixel font size to the current selection by using the fontSize=7 trick
+   then swapping the resulting <font size="7"> tags for spans with an explicit px size */
+function applyFontSize(editable, px){
+  editable.focus();
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  document.execCommand('fontSize', false, '7');
+  editable.querySelectorAll('font[size="7"]').forEach(f=>{
+    const span = document.createElement('span');
+    span.style.fontSize = px+'px';
+    while(f.firstChild) span.appendChild(f.firstChild);
+    f.parentNode.replaceChild(span, f);
+  });
+}
+function applyFontFamily(editable, fam){
+  editable.focus();
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  document.execCommand('fontName', false, fam);
+}
+
+/* darken toolbar buttons that are "active" for the current selection */
+function updateToolbarState(card, editable){
+  if(!card || !editable) return;
+  card.querySelectorAll('.ntb[data-cmd]').forEach(btn=>{
+    let on=false;
+    try{ on = document.queryCommandState(btn.dataset.cmd); }catch(e){}
+    btn.classList.toggle('active', on);
+  });
+  const alignCmd = {left:'justifyLeft',center:'justifyCenter',right:'justifyRight'};
+  card.querySelectorAll('.ntb[data-align]').forEach(btn=>{
+    let on=false;
+    try{ on = document.queryCommandState(alignCmd[btn.dataset.align]); }catch(e){}
+    btn.classList.toggle('active', on);
+  });
+
+  let ulActive=false, olActive=false, bulletType=null;
+  try{
+    ulActive = document.queryCommandState('insertUnorderedList');
+    olActive = document.queryCommandState('insertOrderedList');
+  }catch(e){}
+  if(ulActive){
+    const sel = window.getSelection();
+    if(sel.rangeCount){
+      let node = sel.anchorNode;
+      while(node && node.nodeName!=='UL' && node!==editable) node = node.parentNode;
+      if(node && node.nodeName==='UL') bulletType = node.classList.contains('bullet-arrow') ? 'arrow' : 'dot';
+    }
+  }
+  card.querySelectorAll('.ntb[data-bullet]').forEach(btn=>{
+    const on = (btn.dataset.bullet==='number' && olActive) || (btn.dataset.bullet===bulletType);
+    btn.classList.toggle('active', !!on);
+  });
+
+  const hiBtn = card.querySelector('.ntb-highlight-btn');
+  let hlActive=false;
+  const sel = window.getSelection();
+  if(sel.rangeCount && editable.contains(sel.anchorNode)){
+    let node = sel.anchorNode.nodeType===3 ? sel.anchorNode.parentElement : sel.anchorNode;
+    while(node && node!==editable && node!==document.body){
+      const bg = node.style && node.style.backgroundColor;
+      if(bg && bg!=='transparent' && bg!=='rgba(0, 0, 0, 0)'){ hlActive=true; break; }
+      node = node.parentElement;
+    }
+  }
+  if(hiBtn) hiBtn.classList.toggle('active', hlActive);
+}
+/* keep toolbars in sync globally as the selection changes anywhere on the page */
+document.addEventListener('selectionchange', ()=>{
+  const editable = document.querySelector('.ncontent-editable:focus');
+  if(!editable) return;
+  const card = editable.closest('.note-card');
+  if(card) updateToolbarState(card, editable);
+});
+
+/* remembers recently-used text/highlight colours as little swatch circles, shared across notes */
+function addColorMemory(type, hex){
+  if(!state.colorMemory) state.colorMemory = {text:[], highlight:[]};
+  let arr = state.colorMemory[type] || [];
+  arr = arr.filter(c=> c.toLowerCase() !== hex.toLowerCase());
+  arr.unshift(hex);
+  if(arr.length>6) arr = arr.slice(0,6);
+  state.colorMemory[type] = arr;
+  saveState();
+  renderAllColorSwatches();
+}
+function renderAllColorSwatches(){
+  document.querySelectorAll('.color-mem').forEach(el=>{
+    const type = el.dataset.memfor;
+    const arr = (state.colorMemory && state.colorMemory[type]) || [];
+    el.innerHTML = arr.map(c=>`<span class="mem-swatch" data-mem-color="${c}" style="background:${c};" title="${c}"></span>`).join('');
+  });
+  document.querySelectorAll('.mem-swatch').forEach(sw=>{
+    sw.addEventListener('mousedown', e=>e.preventDefault());
+    sw.addEventListener('click', ()=>{
+      const group = sw.closest('.ntb-colorgroup');
+      const card = sw.closest('.note-card');
+      if(!group || !card) return;
+      const editable = card.querySelector('.ncontent-editable');
+      const color = sw.dataset.memColor;
+      editable.focus();
+      try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+      if(group.dataset.type==='text'){
+        const btn = group.querySelector('.ntb-textcolor-btn');
+        const picker = group.querySelector('[data-colorpicker="text"]');
+        if(btn) btn.style.background = color;
+        if(picker) picker.value = color;
+        document.execCommand('foreColor', false, color);
+      } else {
+        const btn = group.querySelector('.ntb-highlight-btn');
+        const picker = group.querySelector('[data-colorpicker="highlight"]');
+        if(btn) btn.style.background = color;
+        if(picker) picker.value = color;
+        document.execCommand('hiliteColor', false, color);
+      }
+      const n = (state.notes[currentNoteSubject]||[]).find(n=>n.id===card.dataset.id);
+      if(n){ n.content = editable.innerHTML; saveState(); }
+      updateToolbarState(card, editable);
+      const pop = sw.closest('.color-popover');
+      if(pop) pop.classList.remove('open');
+    });
+  });
+}
+/* close any open colour popover when clicking elsewhere */
+document.addEventListener('mousedown', (e)=>{
+  document.querySelectorAll('.color-popover.open').forEach(pop=>{
+    const group = pop.closest('.ntb-colorgroup');
+    if(group && !group.contains(e.target)) pop.classList.remove('open');
+  });
+});
+/* deselect an image (hiding its handles/toolbar) when clicking outside it */
+document.addEventListener('mousedown', (e)=>{
+  if(!e.target.closest('.img-wrap')){
+    document.querySelectorAll('.img-wrap.selected').forEach(w=>w.classList.remove('selected'));
+  }
+});
+
+function wireNoteToolbar(card, editable, note){
+  function saveNoteContent(){ note.content = editable.innerHTML; saveState(); }
+  editable.addEventListener('input', saveNoteContent);
+  editable.addEventListener('focus', ()=>{
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    updateToolbarState(card, editable);
+  });
+  editable.addEventListener('keyup', ()=> updateToolbarState(card, editable));
+  editable.addEventListener('mouseup', ()=> updateToolbarState(card, editable));
+
+  card.querySelectorAll('.ntb[data-cmd]').forEach(btn=>{
+    btn.addEventListener('mousedown', e=>e.preventDefault());
+    btn.addEventListener('click', ()=>{ editable.focus(); document.execCommand(btn.dataset.cmd, false, null); saveNoteContent(); updateToolbarState(card, editable); });
+  });
+
+  const famSel = card.querySelector('.ntb-fontfamily');
+  famSel.addEventListener('mousedown', e=>e.stopPropagation());
+  famSel.addEventListener('change', ()=>{ applyFontFamily(editable, famSel.value); saveNoteContent(); });
+
+  const sizeInput = card.querySelector('.ntb-fontsize');
+  sizeInput.addEventListener('mousedown', e=>e.stopPropagation());
+  sizeInput.addEventListener('change', ()=>{
+    const px = Math.max(8, Math.min(72, parseInt(sizeInput.value)||14));
+    sizeInput.value = px;
+    applyFontSize(editable, px);
+    saveNoteContent();
+  });
+  card.querySelectorAll('.ntb[data-fontstep]').forEach(btn=>{
+    btn.addEventListener('mousedown', e=>e.preventDefault());
+    btn.addEventListener('click', ()=>{
+      const px = Math.max(8, Math.min(72, (parseInt(sizeInput.value)||14) + parseInt(btn.dataset.fontstep)*2));
+      sizeInput.value = px;
+      applyFontSize(editable, px);
+      saveNoteContent();
+    });
+  });
+
+  const textBtn = card.querySelector('.ntb-textcolor-btn');
+  const textCaret = card.querySelector('[data-caret="text"]');
+  const textPopover = card.querySelector('[data-popover="text"]');
+  const textPicker = card.querySelector('[data-colorpicker="text"]');
+  textPicker.addEventListener('mousedown', e=>e.stopPropagation());
+  textBtn.addEventListener('mousedown', e=>e.preventDefault());
+  textCaret.addEventListener('mousedown', e=>e.preventDefault());
+  textBtn.addEventListener('click', ()=>{
+    editable.focus();
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    document.execCommand('foreColor', false, textPicker.value);
+    saveNoteContent();
+  });
+  textCaret.addEventListener('click', ()=>{
+    document.querySelectorAll('.color-popover.open').forEach(p=>{ if(p!==textPopover) p.classList.remove('open'); });
+    textPopover.classList.toggle('open');
+  });
+  textPicker.addEventListener('change', ()=>{
+    textBtn.style.background = textPicker.value;
+    editable.focus();
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    document.execCommand('foreColor', false, textPicker.value);
+    saveNoteContent();
+    addColorMemory('text', textPicker.value);
+    textPopover.classList.remove('open');
+  });
+
+  const hiBtn = card.querySelector('.ntb-highlight-btn');
+  const hiCaret = card.querySelector('[data-caret="highlight"]');
+  const hiPopover = card.querySelector('[data-popover="highlight"]');
+  const hiPicker = card.querySelector('[data-colorpicker="highlight"]');
+  hiPicker.addEventListener('mousedown', e=>e.stopPropagation());
+  hiBtn.addEventListener('mousedown', e=>e.preventDefault());
+  hiCaret.addEventListener('mousedown', e=>e.preventDefault());
+  function isHighlightActiveNow(){
+    const sel = window.getSelection();
+    if(!sel.rangeCount || !editable.contains(sel.anchorNode)) return false;
+    let node = sel.anchorNode.nodeType===3 ? sel.anchorNode.parentElement : sel.anchorNode;
+    while(node && node!==editable && node!==document.body){
+      const bg = node.style && node.style.backgroundColor;
+      if(bg && bg!=='transparent' && bg!=='rgba(0, 0, 0, 0)') return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+  hiBtn.addEventListener('click', ()=>{
+    editable.focus();
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    if(isHighlightActiveNow()) document.execCommand('hiliteColor', false, 'transparent');
+    else document.execCommand('hiliteColor', false, hiPicker.value);
+    saveNoteContent();
+    updateToolbarState(card, editable);
+  });
+  hiCaret.addEventListener('click', ()=>{
+    document.querySelectorAll('.color-popover.open').forEach(p=>{ if(p!==hiPopover) p.classList.remove('open'); });
+    hiPopover.classList.toggle('open');
+  });
+  hiPicker.addEventListener('change', ()=>{
+    hiBtn.style.background = hiPicker.value;
+    editable.focus();
+    try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+    document.execCommand('hiliteColor', false, hiPicker.value);
+    saveNoteContent();
+    updateToolbarState(card, editable);
+    addColorMemory('highlight', hiPicker.value);
+    hiPopover.classList.remove('open');
+  });
+
+  card.querySelectorAll('.ntb[data-bullet]').forEach(btn=>{
+    btn.addEventListener('mousedown', e=>e.preventDefault());
+    btn.addEventListener('click', ()=>{
+      editable.focus();
+      const type = btn.dataset.bullet;
+      if(type==='number'){ document.execCommand('insertOrderedList'); saveNoteContent(); updateToolbarState(card, editable); return; }
+      document.execCommand('insertUnorderedList');
+      setTimeout(()=>{
+        const sel = window.getSelection();
+        if(sel.rangeCount){
+          let node = sel.anchorNode;
+          while(node && node.nodeName!=='UL' && node!==editable) node = node.parentNode;
+          if(node && node.nodeName==='UL'){ node.classList.remove('bullet-arrow','bullet-dot'); node.classList.add(type==='arrow'?'bullet-arrow':'bullet-dot'); }
+        }
+        saveNoteContent(); updateToolbarState(card, editable);
+      },0);
+    });
+  });
+
+  card.querySelectorAll('.ntb[data-align]').forEach(btn=>{
+    btn.addEventListener('mousedown', e=>e.preventDefault());
+    btn.addEventListener('click', ()=>{
+      editable.focus();
+      const map={left:'justifyLeft',center:'justifyCenter',right:'justifyRight'};
+      document.execCommand(map[btn.dataset.align]);
+      saveNoteContent(); updateToolbarState(card, editable);
+    });
+  });
+
+  const photoBtn = card.querySelector('.ntb[data-photo]');
+  const photoInput = card.querySelector('.hiddenPhotoInput');
+  photoBtn.addEventListener('mousedown', e=>e.preventDefault());
+  photoBtn.addEventListener('click', ()=> photoInput.click());
+  photoInput.addEventListener('change', ()=>{
+    const file = photoInput.files[0]; if(!file) return;
+    compressImage(file, dataUrl=>{ addImageToEditable(editable, dataUrl, saveNoteContent); });
+    photoInput.value='';
+  });
+}
+document.getElementById('addNoteBtn').addEventListener('click',()=>{
+  state.notes[currentNoteSubject].push({id:uid(), title:'Untitled', content:'', images:[]});
+  saveState(); renderNoteList();
+});
+
+/* ================= PLANNER ================= */
+let plannerView='day';
+let plannerDate = new Date(); plannerDate.setHours(0,0,0,0);
+const POOL_SECTIONS = [...SUBJECT_ORDER, 'others'];
+const POOL_LABEL = {...SUBJECT_LABEL, others:'Others'};
+const expandedPool = new Set(POOL_SECTIONS);
+const expandedPoolChapter = new Set();
+
+function renderPool(){
+  const el = document.getElementById('poolCard');
+  let html='';
+  POOL_SECTIONS.forEach(sec=>{
+    const open = expandedPool.has(sec);
+    html += `<div class="pool-section">
+      <div class="pool-section-head" data-sec="${sec}"><h4>${POOL_LABEL[sec]}</h4><span class="car">${open?'▾':'▸'}</span></div>
+      <div class="pool-body ${open?'open':''}" data-secbody="${sec}">`;
+    if(sec==='others'){
+      html += `<div class="custom-add"><input id="othersInput" placeholder="add a reusable task…"><button class="btn sm" id="addOthersBtn">+</button></div>`;
+      state.poolOthers.forEach(o=>{
+        html += `<div class="chip others" draggable="true" data-type="custom" data-text="${o.text.replace(/"/g,'&quot;')}">
+          <div class="chip-top"><span>${o.text}</span><span class="icon-x" data-poolothers-del="${o.id}">✕</span></div></div>`;
+      });
+    } else {
+      (state.chapters[sec]||[]).forEach(c=>{
+        const isOpen = expandedPoolChapter.has(c.id);
+        html += `<div class="chip ${SUBJECT_CLASS[sec]}" draggable="true" data-type="topic" data-subj="${sec}" data-chid="${c.id}" data-text="${c.name.replace(/"/g,'&quot;')}">
+          <div class="chip-top">
+            <span><span class="exp" data-chexp="${c.id}">${c.subtopics.length?(isOpen?'▾':'▸'):''}</span>${c.name}</span>
+            <span style="display:flex;gap:6px;align-items:center;"><small>${c.weightage}</small><span class="icon-x" data-poolch-del="${c.id}" data-subj="${sec}">✕</span></span>
+          </div>
+        </div>`;
+        if(isOpen){
+          c.subtopics.forEach(st=>{
+            html += `<div class="subchip" draggable="true" data-type="subtopic" data-subj="${sec}" data-text="${st.text.replace(/"/g,'&quot;')}">
+              <span>${st.text}</span><span class="icon-x" data-poolst-del="${st.id}" data-ch="${c.id}">✕</span></div>`;
+          });
+        }
+      });
+      html += `<div class="add-inline"><input class="poolAddChapter" data-subj="${sec}" placeholder="add chapter…"><button class="btn sm poolAddChapterBtn" data-subj="${sec}">+</button></div>`;
+    }
+    html += `</div></div>`;
+  });
+  el.innerHTML = html;
+
+  el.querySelectorAll('.pool-section-head').forEach(h=>{
+    h.addEventListener('click',()=>{
+      const sec=h.dataset.sec;
+      if(expandedPool.has(sec)) expandedPool.delete(sec); else expandedPool.add(sec);
+      renderPool();
+    });
+  });
+  el.querySelectorAll('[data-chexp]').forEach(x=>{
+    x.addEventListener('click', e=>{
+      e.stopPropagation();
+      const id=x.dataset.chexp; if(!id) return;
+      if(expandedPoolChapter.has(id)) expandedPoolChapter.delete(id); else expandedPoolChapter.add(id);
+      renderPool();
+    });
+  });
+  el.querySelectorAll('.chip, .subchip').forEach(chip=>{
+    chip.addEventListener('dragstart', e=>{
+      if(chip.dataset.type==='topic') draggingChapterId = chip.dataset.chid;
+      e.dataTransfer.setData('text/plain', JSON.stringify({type:chip.dataset.type, subject:chip.dataset.subj||null, text:chip.dataset.text, chId:chip.dataset.chid||null}));
+    });
+    chip.addEventListener('dragend', ()=>{
+      draggingChapterId=null;
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('drop-above','drop-below'));
+    });
+  });
+  el.querySelectorAll('.chip[data-type="topic"]').forEach(chip=>{
+    chip.addEventListener('dragover', e=>{
+      if(!draggingChapterId || chip.dataset.chid===draggingChapterId) return;
+      const sameSection = state.chapters[chip.dataset.subj] && state.chapters[chip.dataset.subj].some(c=>c.id===draggingChapterId);
+      if(!sameSection) return;
+      e.preventDefault();
+      const rect = chip.getBoundingClientRect();
+      const before = (e.clientY - rect.top) < rect.height/2;
+      el.querySelectorAll('.chip').forEach(c=>c.classList.remove('drop-above','drop-below'));
+      chip.classList.add(before?'drop-above':'drop-below');
+    });
+    chip.addEventListener('drop', e=>{
+      if(!draggingChapterId || chip.dataset.chid===draggingChapterId) return;
+      const sameSection = state.chapters[chip.dataset.subj] && state.chapters[chip.dataset.subj].some(c=>c.id===draggingChapterId);
+      if(!sameSection) return;
+      e.preventDefault(); e.stopPropagation();
+      const rect = chip.getBoundingClientRect();
+      const before = (e.clientY - rect.top) < rect.height/2;
+      moveInArray(state.chapters[chip.dataset.subj], draggingChapterId, chip.dataset.chid, before);
+      saveState(); renderPool(); renderChapterTable();
+    });
+  });
+  el.querySelectorAll('[data-poolch-del]').forEach(x=>{
+    x.addEventListener('click', e=>{
+      e.stopPropagation();
+      if(!confirm('Remove this chapter from the pool (and Chapters tab)?')) return;
+      state.chapters[x.dataset.subj] = state.chapters[x.dataset.subj].filter(c=>c.id!==x.dataset.poolchDel);
+      saveState(); renderPool(); renderChapterTable(); renderDashboard();
+    });
+  });
+  el.querySelectorAll('[data-poolst-del]').forEach(x=>{
+    x.addEventListener('click', e=>{
+      e.stopPropagation();
+      for(const s of SUBJECT_ORDER){
+        const c = state.chapters[s].find(c=>c.id===x.dataset.ch);
+        if(c){ c.subtopics = c.subtopics.filter(st=>st.id!==x.dataset.poolstDel); break; }
+      }
+      saveState(); renderPool(); renderChapterTable();
+    });
+  });
+  el.querySelectorAll('[data-poolothers-del]').forEach(x=>{
+    x.addEventListener('click', e=>{
+      e.stopPropagation();
+      state.poolOthers = state.poolOthers.filter(o=>o.id!==x.dataset.poolothersDel);
+      saveState(); renderPool();
+    });
+  });
+  el.querySelectorAll('.poolAddChapterBtn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const input = document.querySelector(`.poolAddChapter[data-subj="${b.dataset.subj}"]`);
+      const val = input.value.trim(); if(!val) return;
+      state.chapters[b.dataset.subj].push({id:uid(), name:val, weightage:'M', read:false,pass1:false,pass2:false,pass3:false,weak:false, subtopics:[], readDate:null, revisionLog:{d1:false,d3:false,d7:false,d15:false,d30:false,d60:false}});
+      saveState(); renderPool(); renderChapterTable(); renderDashboard();
+    });
+  });
+  const othersBtn = document.getElementById('addOthersBtn');
+  if(othersBtn) othersBtn.addEventListener('click', ()=>{
+    const input = document.getElementById('othersInput');
+    const val = input.value.trim(); if(!val) return;
+    state.poolOthers.push({id:uid(), text:val});
+    saveState(); renderPool();
+  });
+}
+
+function renderPlannerNav(){
+  const nav = document.getElementById('plannerNav');
+  nav.innerHTML = `<button class="btn ghost sm" id="navPrev">← prev</button><button class="btn ghost sm" id="navToday">today</button><button class="btn ghost sm" id="navNext">next →</button>`;
+  document.getElementById('navPrev').addEventListener('click',()=> shiftPlannerDate(-1));
+  document.getElementById('navNext').addEventListener('click',()=> shiftPlannerDate(1));
+  document.getElementById('navToday').addEventListener('click',()=>{ plannerDate = new Date(); plannerDate.setHours(0,0,0,0); renderPlannerMain(); });
+}
+function shiftPlannerDate(dir){
+  if(plannerView==='day') plannerDate.setDate(plannerDate.getDate()+dir);
+  else if(plannerView==='week') plannerDate.setDate(plannerDate.getDate()+dir*7);
+  else plannerDate.setMonth(plannerDate.getMonth()+dir);
+  renderPlannerMain();
+}
+document.querySelectorAll('.view-switch button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.view-switch button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); plannerView=b.dataset.view; renderPlannerMain();
+  });
+});
+function getWeekStart(d){
+  const dt = new Date(d); const day = dt.getDay(); const diff = (day===0?-6:1-day);
+  dt.setDate(dt.getDate()+diff); dt.setHours(0,0,0,0); return dt;
+}
+function renderPlannerMain(){
+  const scrollY = window.scrollY;
+  renderPlannerNav();
+  const el = document.getElementById('plannerMain');
+  if(plannerView==='day') renderDayView(el);
+  else if(plannerView==='week') renderWeekView(el);
+  else renderMonthView(el);
+  window.scrollTo(0, scrollY);
+}
+
+function subjClassFor(subject){ return subject && SUBJECT_CLASS[subject] ? SUBJECT_CLASS[subject] : ''; }
+
+/* ---- Day view: unscheduled tray + 24hr Google-Calendar-style timeline ---- */
+function renderDayView(el){
+  const dStr = todayStr(plannerDate);
+  const bucket = ensureDateBucket(dStr);
+  const winScrollY = window.scrollY;
+  const prevOuter = document.querySelector('.timeline-outer');
+  const prevScrollTop = prevOuter ? prevOuter.scrollTop : 384; // default ~ 8am
+  let html = `<div class="card day-view" style="max-width:none;">
+    <div class="day-nav"><h3>${fmtLong(dStr)}</h3><span class="dmy">${fmtDMY(dStr)}</span></div>
+    <div class="unsched-row" id="unschedRow">
+      ${bucket.unscheduled.map(t=>`<div class="unsched-chip" draggable="true" data-id="${t.id}"><span>${t.text}</span><span class="x" data-id="${t.id}">✕</span></div>`).join('') || '<span class="empty">drag topics here, or straight onto a time slot →</span>'}
+    </div>
+    <div class="timeline-outer">
+      <div class="timeline-hours">${[...Array(24)].map((_,h)=>`<div>${pad2(h)}:00</div>`).join('')}</div>
+      <div class="timeline-track" id="timelineTrack">
+        ${[...Array(24)].map(()=>'<div class="hourline"></div>').join('')}
+      </div>
+    </div>
+  </div>`;
+  el.innerHTML = html;
+  document.querySelector('.timeline-outer').scrollTop = prevScrollTop;
+  window.scrollTo(0, winScrollY);
+
+  const track = document.getElementById('timelineTrack');
+  bucket.timed.forEach(t=>{
+    renderTimeBlockSegments(track, t, dStr);
+  });
+
+  // unscheduled chip drag + delete
+  document.querySelectorAll('#unschedRow .unsched-chip').forEach(chip=>{
+    chip.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', JSON.stringify({unschedMoveId:chip.dataset.id, date:dStr}));
+    });
+  });
+  document.querySelectorAll('#unschedRow .x').forEach(x=>{
+    x.addEventListener('click',()=>{
+      bucket.unscheduled = bucket.unscheduled.filter(t=>t.id!==x.dataset.id);
+      saveState(); renderDayView(el);
+    });
+  });
+  // drop onto unscheduled tray
+  const unschedRow = document.getElementById('unschedRow');
+  unschedRow.addEventListener('dragover', e=>e.preventDefault());
+  unschedRow.addEventListener('drop', e=>{
+    e.preventDefault();
+    try{
+      const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+      if(data.unschedMoveId) return; // already unscheduled
+      bucket.unscheduled.push({id:uid(), text:data.text, type:data.type, subject:data.subject||null, done:false});
+      saveState(); renderDayView(el);
+    }catch(err){}
+  });
+  // drop onto timeline
+  track.addEventListener('dragover', e=>e.preventDefault());
+  track.addEventListener('drop', e=>{
+    e.preventDefault();
+    const rect = track.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    let hour = Math.floor(y/48); hour = Math.max(0, Math.min(23, hour));
+    const start = `${pad2(hour)}:00`;
+    const end = `${pad2(Math.min(hour+1,24)===24?23:hour+1)}:${hour+1===24?'59':'00'}`;
+    try{
+      const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+      if(data.unschedMoveId){
+        const idx = bucket.unscheduled.findIndex(t=>t.id===data.unschedMoveId);
+        if(idx>-1){
+          const t = bucket.unscheduled[idx];
+          bucket.unscheduled.splice(idx,1);
+          bucket.timed.push({...t, start, end});
+        }
+      } else if(data.timedMoveId){
+        const t = bucket.timed.find(t=>t.id===data.timedMoveId);
+        if(t){ t.start = start; t.end = end; }
+      } else {
+        bucket.timed.push({id:uid(), text:data.text, type:data.type, subject:data.subject||null, done:false, start, end});
+      }
+      saveState(); renderDayView(el);
+    }catch(err){}
+  });
+}
+function renderTimeBlockSegments(track, t, dStr){
+  const s = minutesOf(t.start), e = minutesOf(t.end);
+  const cls = subjClassFor(t.subject);
+  const segs = (e>s) ? [[s,e]] : [[s,1440],[0,e]]; // handle overnight span
+  segs.forEach(([segStart,segEnd])=>{
+    const top = segStart/60*48;
+    const height = Math.max(18,(segEnd-segStart)/60*48);
+    const div = document.createElement('div');
+    div.className = 'time-block '+cls+(t.done?' done':'');
+    div.style.top = top+'px'; div.style.height = height+'px';
+    div.draggable = true;
+    div.innerHTML = `<div class="tb-top"><span>${t.text}</span><div class="tb-actions"><span class="editT">✎</span><span class="delT">✕</span></div></div>
+      <div class="tb-time">${t.start}–${t.end}</div>
+      <div class="tb-edit" style="display:none;"><input type="time" class="startT" value="${t.start}"><input type="time" class="endT" value="${t.end}"></div>`;
+    div.addEventListener('dragstart', ev=>{
+      ev.dataTransfer.setData('text/plain', JSON.stringify({timedMoveId:t.id, date:dStr}));
+    });
+    div.querySelector('.editT').addEventListener('click', ()=>{
+      const ed = div.querySelector('.tb-edit'); ed.style.display = ed.style.display==='none'?'flex':'none';
+    });
+    div.querySelector('.startT').addEventListener('change', ev=>{ t.start=ev.target.value; saveState(); renderDayView(document.getElementById('plannerMain')); });
+    div.querySelector('.endT').addEventListener('change', ev=>{ t.end=ev.target.value; saveState(); renderDayView(document.getElementById('plannerMain')); });
+    div.querySelector('.delT').addEventListener('click', ()=>{
+      const bucket = ensureDateBucket(dStr);
+      bucket.timed = bucket.timed.filter(x=>x.id!==t.id);
+      saveState(); renderDayView(document.getElementById('plannerMain'));
+    });
+    track.appendChild(div);
+  });
+}
+
+/* ---- Week view: task-list per day, drop adds to unscheduled tray of that day ---- */
+function renderWeekView(el){
+  const start = getWeekStart(plannerDate);
+  const days = [...Array(7)].map((_,i)=>{ const d=new Date(start); d.setDate(start.getDate()+i); return d; });
+  const prevBox = document.getElementById('weekBoxWrap');
+  const prevScrollTop = prevBox ? prevBox.scrollTop : 0;
+  const prevScrollLeft = prevBox ? prevBox.scrollLeft : 0;
+  let html = '<div class="week-box-wrap" id="weekBoxWrap"><div class="week-grid">';
+  days.forEach(d=>{
+    const dStr = todayStr(d);
+    const isToday = dStr===todayStr();
+    const bucket = ensureDateBucket(dStr);
+    const all = [...bucket.timed.map(t=>({...t, label: t.start+' '+t.text})), ...bucket.unscheduled.map(t=>({...t, label:t.text}))];
+    html += `<div class="day-col ${isToday?'today':''}">
+      <h5>${d.toLocaleDateString('en-IN',{weekday:'short'})} <span class="dnum">${d.getDate()}/${pad2(d.getMonth()+1)}</span></h5>
+      <div class="drop-zone" data-date="${dStr}">${all.map(t=>taskHtmlWeek(t,dStr)).join('')}</div>
+    </div>`;
+  });
+  html += '</div></div>';
+  el.innerHTML = html;
+  const box = document.getElementById('weekBoxWrap');
+  if(box){ box.scrollTop = prevScrollTop; box.scrollLeft = prevScrollLeft; }
+  el.querySelectorAll('.drop-zone').forEach(dz=>wireWeekDrop(dz, dz.dataset.date));
+  el.querySelectorAll('.task .x').forEach(x=>{
+    x.addEventListener('click',()=>{
+      const bucket = ensureDateBucket(x.dataset.date);
+      bucket.unscheduled = bucket.unscheduled.filter(t=>t.id!==x.dataset.id);
+      bucket.timed = bucket.timed.filter(t=>t.id!==x.dataset.id);
+      saveState(); renderPlannerMain();
+    });
+  });
+  el.querySelectorAll('.task .taskDoneW').forEach(cb=>{
+    cb.addEventListener('change',()=>{
+      const bucket = ensureDateBucket(cb.dataset.date);
+      const t = bucket.unscheduled.find(t=>t.id===cb.dataset.id) || bucket.timed.find(t=>t.id===cb.dataset.id);
+      if(t) t.done = cb.checked;
+      saveState(); renderPlannerMain();
+    });
+  });
+}
+function taskHtmlWeek(t, dateStr){
+  return `<div class="task ${t.done?'done':''}">
+    <input type="checkbox" ${t.done?'checked':''} data-id="${t.id}" data-date="${dateStr}" class="taskDoneW">
+    <span>${t.label}</span><span class="x" data-id="${t.id}" data-date="${dateStr}">✕</span></div>`;
+}
+function wireWeekDrop(zone, dateStr){
+  zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.classList.add('over'); });
+  zone.addEventListener('dragleave', ()=>zone.classList.remove('over'));
+  zone.addEventListener('drop', e=>{
+    e.preventDefault(); zone.classList.remove('over');
+    try{
+      const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+      const bucket = ensureDateBucket(dateStr);
+      if(data.unschedMoveId){
+        for(const k in state.plannerTasks){
+          const b = state.plannerTasks[k];
+          const idx = b.unscheduled.findIndex(t=>t.id===data.unschedMoveId);
+          if(idx>-1){ const t=b.unscheduled[idx]; b.unscheduled.splice(idx,1); bucket.unscheduled.push(t); break; }
+        }
+      } else if(data.timedMoveId){
+        for(const k in state.plannerTasks){
+          const b = state.plannerTasks[k];
+          const idx = b.timed.findIndex(t=>t.id===data.timedMoveId);
+          if(idx>-1){ const t=b.timed[idx]; b.timed.splice(idx,1); bucket.unscheduled.push({id:t.id,text:t.text,type:t.type,subject:t.subject,done:t.done}); break; }
+        }
+      } else {
+        bucket.unscheduled.push({id:uid(), text:data.text, type:data.type, subject:data.subject||null, done:false});
+      }
+      saveState(); renderPlannerMain();
+    }catch(err){}
+  });
+}
+
+/* ---- Month view: drop adds unscheduled task; dots = chapters studied that day, colored by subject ---- */
+function renderMonthView(el){
+  const y = plannerDate.getFullYear(), m = plannerDate.getMonth();
+  const first = new Date(y,m,1);
+  const startOffset = (first.getDay()===0?6:first.getDay()-1);
+  const gridStart = new Date(first); gridStart.setDate(first.getDate()-startOffset);
+  let html = `<div class="card"><h3 style="margin:0 0 12px;font-style:italic;">${first.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</h3><div class="month-cal">`;
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(d=>html+=`<div class="dow">${d}</div>`);
+  for(let i=0;i<42;i++){
+    const d = new Date(gridStart); d.setDate(gridStart.getDate()+i);
+    const dStr = todayStr(d);
+    const inMonth = d.getMonth()===m;
+    const studiedSubjects = state.studyLog.filter(e=>e.date===dStr).map(e=>e.subject);
+    html += `<div class="month-cell ${inMonth?'':'other'}" data-date="${dStr}"><div class="dnum">${d.getDate()}</div><div class="dots">${studiedSubjects.map(s=>`<span class="dot ${s}"></span>`).join('')}</div></div>`;
+  }
+  html += `</div><div class="legend">
+    <span><span class="dot physics"></span>Physics</span><span><span class="dot chemistry"></span>Chemistry</span>
+    <span><span class="dot botany"></span>Botany</span><span><span class="dot zoology"></span>Zoology</span>
+    <span><span class="dot practical"></span>Practical</span></div></div>`;
+  el.innerHTML = html;
+  el.querySelectorAll('.month-cell').forEach(cell=>{
+    cell.addEventListener('dragover', e=>{ e.preventDefault(); cell.classList.add('over'); });
+    cell.addEventListener('dragleave', ()=>cell.classList.remove('over'));
+    cell.addEventListener('drop', e=>{
+      e.preventDefault(); cell.classList.remove('over');
+      try{
+        const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+        const bucket = ensureDateBucket(cell.dataset.date);
+        if(!data.unschedMoveId && !data.timedMoveId){
+          bucket.unscheduled.push({id:uid(), text:data.text, type:data.type, subject:data.subject||null, done:false});
+          saveState();
+        }
+      }catch(err){}
+    });
+    cell.addEventListener('click', (e)=>{
+      plannerDate = new Date(cell.dataset.date+'T00:00:00');
+      plannerView='day';
+      document.querySelectorAll('.view-switch button').forEach(x=>x.classList.remove('active'));
+      document.querySelector('.view-switch button[data-view="day"]').classList.add('active');
+      renderPlannerMain();
+    });
+  });
+}
+
+/* ================= TIMER ================= */
+let timerMode='pomodoro';
+let timerPhase='focus';
+let timerRunning=false;
+let timerRemaining=25*60;
+let stopwatchElapsed=0;
+let countdownRemaining=30*60;
+let timerInterval=null;
+let sessionsToday=0;
+let sessionsInCycle=0; // 0-4, resets to 0 after a long break
+const RING_CIRC = 2*Math.PI*100;
+
+function renderSessionDots(){
+  const el = document.getElementById('sessionDots');
+  if(!el) return;
+  let dots='';
+  for(let i=0;i<4;i++) dots += `<span class="session-dot ${i<sessionsInCycle?'filled':''}"></span>`;
+  el.innerHTML = dots;
+}
+
+document.querySelectorAll('.timer-modes button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.timer-modes button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); timerMode=b.dataset.mode;
+    document.getElementById('pomodoroSettings').style.display = timerMode==='pomodoro'?'flex':'none';
+    document.getElementById('countdownSettings').style.display = timerMode==='countdown'?'flex':'none';
+    resetTimer();
+  });
+});
+function fmtTime(sec){ sec=Math.max(0,sec); const m=Math.floor(sec/60); const s=sec%60; return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
+function updateTimerDisplay(){
+  const disp = document.getElementById('timerDisplay');
+  const label = document.getElementById('timerModeLabel');
+  const fg = document.getElementById('timerFg');
+  if(timerMode==='pomodoro'){
+    disp.textContent = fmtTime(timerRemaining);
+    label.textContent = timerPhase==='longbreak' ? 'long break' : timerPhase;
+    const totalMin = timerPhase==='focus' ? parseInt(document.getElementById('focusMin').value||25)
+                    : timerPhase==='longbreak' ? parseInt(document.getElementById('longBreakMin').value||15)
+                    : parseInt(document.getElementById('breakMin').value||5);
+    const total = totalMin*60;
+    const frac = total? timerRemaining/total : 0;
+    fg.setAttribute('stroke-dasharray', RING_CIRC);
+    fg.setAttribute('stroke-dashoffset', RING_CIRC*(1-frac));
+  } else if(timerMode==='countdown'){
+    disp.textContent = fmtTime(countdownRemaining);
+    label.textContent = 'countdown';
+    const total = parseInt(document.getElementById('countdownMin').value||30)*60;
+    const frac = total? countdownRemaining/total : 0;
+    fg.setAttribute('stroke-dasharray', RING_CIRC);
+    fg.setAttribute('stroke-dashoffset', RING_CIRC*(1-frac));
+  } else {
+    disp.textContent = fmtTime(stopwatchElapsed);
+    label.textContent = 'stopwatch';
+    fg.setAttribute('stroke-dasharray', RING_CIRC);
+    fg.setAttribute('stroke-dashoffset', RING_CIRC*((stopwatchElapsed%3600)/3600));
+  }
+}
+function beep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value=880; g.gain.value=0.08;
+    o.start(); setTimeout(()=>{o.stop(); ctx.close();},350);
+  }catch(e){}
+}
+function tick(){
+  if(timerMode==='pomodoro'){
+    timerRemaining--;
+    if(timerRemaining<=0){
+      beep();
+      if(timerPhase==='focus'){
+        sessionsToday++;
+        document.getElementById('sessionCount').textContent = sessionsToday;
+        sessionsInCycle++;
+        renderSessionDots();
+        if(sessionsInCycle>=4){
+          timerPhase='longbreak';
+          timerRemaining = parseInt(document.getElementById('longBreakMin').value||15)*60;
+        } else {
+          timerPhase='break';
+          timerRemaining = parseInt(document.getElementById('breakMin').value||5)*60;
+        }
+      } else {
+        if(timerPhase==='longbreak'){ sessionsInCycle=0; renderSessionDots(); }
+        timerPhase='focus';
+        timerRemaining = parseInt(document.getElementById('focusMin').value||25)*60;
+      }
+    }
+  } else if(timerMode==='countdown'){
+    countdownRemaining--;
+    if(countdownRemaining<=0){
+      beep(); timerRunning=false; clearInterval(timerInterval);
+      countdownRemaining=0;
+    }
+  } else {
+    stopwatchElapsed++;
+  }
+  updateTimerDisplay();
+}
+document.getElementById('timerStart').addEventListener('click',()=>{
+  if(timerRunning) return; timerRunning=true;
+  timerInterval = setInterval(tick,1000);
+});
+document.getElementById('timerPause').addEventListener('click',()=>{
+  timerRunning=false; clearInterval(timerInterval);
+});
+document.getElementById('timerReset').addEventListener('click', resetTimer);
+function resetTimer(){
+  timerRunning=false; clearInterval(timerInterval);
+  timerPhase='focus';
+  timerRemaining = parseInt(document.getElementById('focusMin').value||25)*60;
+  countdownRemaining = parseInt(document.getElementById('countdownMin').value||30)*60;
+  stopwatchElapsed=0;
+  renderSessionDots();
+  updateTimerDisplay();
+}
+document.getElementById('focusMin').addEventListener('change', ()=>{ if(!timerRunning && timerMode==='pomodoro' && timerPhase==='focus') resetTimer(); });
+document.getElementById('countdownMin').addEventListener('change', ()=>{ if(!timerRunning && timerMode==='countdown') resetTimer(); });
+
+/* ================= INIT ================= */
+async function init(){
+  await loadState();
+  populateSubjectSelects();
+  renderSubjectTabs();
+  renderChapterTable();
+  populateChapterSelect();
+  renderLogList();
+  populateMockSubjChap();
+  renderMockTable();
+  renderSubChapTable();
+  populateWeakSubjectSelect();
+  renderWeakList();
+  renderGoalList();
+  renderNoteSubjectTabs();
+  renderNoteList();
+  renderPool();
+  renderPlannerMain();
+  countdownRemaining = parseInt(document.getElementById('countdownMin').value||30)*60;
+  renderSessionDots();
+  updateTimerDisplay();
+  activateTab(state.lastTab || 'dashboard');
+}
+init();
+</script>
+</body>
+</html>
